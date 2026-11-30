@@ -63,6 +63,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
           PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
           RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
           RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
@@ -71,7 +72,8 @@ jobs:
           run=false
           case "$EVENT" in
             pull_request) # TEMPORARY (remove in Phase 4)
-              if [ "$PR_HEAD_REPO" = "$REPO" ]; then run=true; fi
+              # Drafts queue nothing, so the environment is never touched before an admin sets it up.
+              if [ "$PR_HEAD_REPO" = "$REPO" ] && [ "$PR_DRAFT" = false ]; then run=true; fi
               ;;
             workflow_dispatch)
               run=true
