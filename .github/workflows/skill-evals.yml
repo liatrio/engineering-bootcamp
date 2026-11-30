@@ -1,0 +1,231 @@
+# Runs the skill eval suite (.agents/evals) with `claude plugin eval`.
+#
+# Credentials: Claude workload identity federation. No API key is stored. The job exchanges its
+# GitHub OIDC token, and the federation rule matches only the `skill-evals` environment's subject
+# (repo:liatrio/engineering-bootcamp:environment:skill-evals), so editing this file on a branch
+# cannot obtain credentials.
+#
+# Owner gate: the `skill-evals` environment has required reviewers. Every run waits for approval.
+#
+# Triggers: manual (workflow_dispatch), and after `markdown-linter` succeeds on a same-repo branch
+# that changes .agents/ or this workflow (workflow_run). Evals are not a required status check.
+name: skill-evals
+
+on:
+  # TEMPORARY (remove in Phase 4): lets this workflow run from the PR that adds it, because
+  # workflow_dispatch and workflow_run only work for a file already on the default branch.
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/skill-evals.yml
+      - .agents/**
+  # END TEMPORARY
+  workflow_dispatch:
+    inputs:
+      case:
+        description: Case name glob. Empty runs every case.
+        default: ""
+      model:
+        description: Model for every case
+        default: claude-sonnet-5-5
+      judge_model:
+        description: Model for the LLM graders. Empty uses the CLI default.
+        default: ""
+      max_cost_usd:
+        description: Abort and report partial results above this cost
+        default: "15"
+      runs:
+        description: Runs per case. Empty uses each case's own default.
+        default: ""
+  workflow_run:
+    workflows: [markdown-linter]
+    types: [completed]
+
+permissions:
+  contents: read
+
+env:
+  # Renovate keeps this current (renovate.json). A new CLI version can change eval results, so
+  # an owner runs the suite before approving the bump.
+  CLAUDE_CODE_VERSION: 2.1.311
+
+jobs:
+  # Decides whether the gated job should exist, so docs-only and Renovate PRs queue no approval.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          run=false
+          case "$EVENT" in
+            pull_request) # TEMPORARY (remove in Phase 4)
+              if [ "$PR_HEAD_REPO" = "$REPO" ]; then run=true; fi
+              ;;
+            workflow_dispatch)
+              run=true
+              ;;
+            workflow_run)
+              if [ "$RUN_CONCLUSION" = success ] && [ "$RUN_HEAD_REPO" = "$REPO" ]; then
+                files=$(gh api --paginate "repos/$REPO/compare/master...$RUN_HEAD_SHA" --jq '.files[].filename')
+                if printf '%s\n' "$files" | grep -Eq '^(\.agents/|\.github/workflows/skill-evals\.yml$)'; then
+                  run=true
+                fi
+              fi
+              ;;
+          esac
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Queue evals: $run ($EVENT)"
+
+  evals:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    environment: skill-evals
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    # A newer push replaces a run that is still waiting for approval. A run already in progress
+    # is left alone so a push cannot waste its spend.
+    concurrency:
+      group: skill-evals-${{ github.event.pull_request.head.ref || github.event.workflow_run.head_branch || github.ref_name }}
+      cancel-in-progress: false
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+    steps:
+      # The runner context is not available in job-level env, so set the paths here.
+      - name: Set paths
+        run: |
+          echo "ANTHROPIC_IDENTITY_TOKEN_FILE=$RUNNER_TEMP/gha-jwt" >> "$GITHUB_ENV"
+          echo "OUTPUT_DIR=$RUNNER_TEMP/skill-evals" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          # pull_request line is TEMPORARY (remove in Phase 4)
+          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Claude Code and sandbox dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap socat
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+
+      # TEMPORARY (remove in Phase 4): prints the non-secret claims of the OIDC token so a rejected
+      # exchange can be compared with the federation rule's subject. Never prints the token.
+      - name: Debug OIDC claims
+        run: |
+          jwt=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value)
+          JWT="$jwt" node -e '
+            const p = JSON.parse(Buffer.from(process.env.JWT.split(".")[1], "base64url").toString());
+            const { sub, aud, repository_owner, environment, iss } = p;
+            console.log(JSON.stringify({ iss, sub, aud, repository_owner, environment }, null, 2));
+          '
+      # END TEMPORARY
+
+      # One step, so the token refresher dies with it. GitHub's OIDC token lives about 5 minutes and
+      # the suite takes about 9, so the token file is rewritten every 3 minutes. Claude Code
+      # re-reads the file on every exchange.
+      - name: Run evals
+        id: eval
+        env:
+          # The pull_request default is TEMPORARY (remove in Phase 4): a cheap smoke case, so a PR
+          # push never runs the whole suite by accident.
+          CASE: ${{ (github.event_name == 'workflow_dispatch' && inputs.case) || (github.event_name == 'pull_request' && 'dry-run-plan-then-wait') || '' }}
+          MODEL: ${{ inputs.model || 'claude-sonnet-5-5' }}
+          JUDGE_MODEL: ${{ inputs.judge_model }}
+          MAX_COST_USD: ${{ inputs.max_cost_usd || '15' }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          set -uo pipefail
+
+          for v in ANTHROPIC_FEDERATION_RULE_ID ANTHROPIC_ORGANIZATION_ID ANTHROPIC_SERVICE_ACCOUNT_ID ANTHROPIC_WORKSPACE_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::$v is empty. Add it as a variable on the skill-evals environment (see .agents/skills/README.md, Run evals in CI)."
+              exit 1
+            fi
+          done
+
+          fetch_token() {
+            local tmp="$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp"
+            curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -j .value > "$tmp" \
+              && mv "$tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
+          fetch_token || { echo "::error::Could not fetch a GitHub OIDC token. Check id-token: write."; exit 1; }
+          (while sleep 180; do fetch_token || echo "::warning::OIDC token refresh failed"; done) &
+          refresher=$!
+          trap 'kill "$refresher" 2>/dev/null' EXIT
+
+          args=(.agents --scaffold --trust-plugin --ablation none --no-publish -j 3
+            --output-dir "$OUTPUT_DIR" --model "$MODEL" --max-cost-usd "$MAX_COST_USD")
+          if [ -n "$CASE" ]; then args+=(--case "$CASE"); fi
+          if [ -n "$JUDGE_MODEL" ]; then args+=(--judge-model "$JUDGE_MODEL"); fi
+          if [ -n "$RUNS" ]; then args+=(--runs "$RUNS"); fi
+          # Keep this list in step with .agents/skills/README.md (Run evals locally).
+          args+=(--allow-tools
+            'Bash(node .agents/skills/dead-link-check/scripts/*)'
+            'Bash(node .agents/skills/lesson-style-check/scripts/*)'
+            'Bash(node .agents/skills/move-content/scripts/*)'
+            'Bash(git:*)' 'Bash(npm run:*)' 'Bash(ls:*)' 'Bash(cat:*)' 'Bash(head:*)' 'Bash(tail:*)' 'Bash(grep:*)'
+            Edit Write)
+
+          claude plugin eval "${args[@]}"
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "claude plugin eval exited $code"
+          exit 0
+
+      - name: Summarize
+        if: ${{ !cancelled() }}
+        run: node .agents/evals/_lib/summarize.ts "$OUTPUT_DIR/aggregate-result.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: skill-evals-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/skill-evals/report.html
+            ${{ runner.temp }}/skill-evals/aggregate-result.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Verdict
+        if: ${{ !cancelled() }}
+        env:
+          EXIT_CODE: ${{ steps.eval.outputs.exit_code }}
+        run: |
+          case "${EXIT_CODE:-}" in
+            0) echo "Evals passed." ;;
+            1) echo "::error::A case failed, or the run hit an error (exit 1). See the job summary for failing graders."; exit 1 ;;
+            2) echo "::error::Partial run (exit 2): the cost ceiling was reached or the credential was rejected. Results are incomplete."; exit 1 ;;
+            *) echo "::error::The eval step did not finish (exit code '${EXIT_CODE:-none}'). Check the step log."; exit 1 ;;
+          esac

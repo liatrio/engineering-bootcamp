@@ -10,6 +10,7 @@
     "includes": [
       "src/**",
       ".agents/skills/**/scripts/**",
+      ".agents/evals/_lib/**",
       "css/**",
       "webpack*.ts",
       "playwright.config.ts",

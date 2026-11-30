@@ -22,7 +22,7 @@
     "lint:links": "node .husky/check-docsify-links.ts",
     "lint:spelling": "cspell --no-progress \"**/*.md\"",
     "test:render": "playwright test",
-    "test:agents": "node --test \".agents/skills/*/scripts/*.test.ts\"",
+    "test:agents": "node --test \".agents/skills/*/scripts/*.test.ts\" \".agents/evals/_lib/*.test.ts\"",
     "prepare": "husky",
     "compare-front-matter": "node ./.husky/front-matter-condenser.ts",
     "refresh-front-matter": "node ./.husky/front-matter-condenser.ts update"
