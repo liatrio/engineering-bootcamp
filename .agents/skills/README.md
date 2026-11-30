@@ -104,4 +104,15 @@ claude plugin eval .agents --case '<case-name>' <same flags>
 
 - `npm run lint` passes (markdownlint, links and spelling).
 - The evals for every changed skill pass locally.
-- The evals must also pass in CI before a PR can merge. A manual GitHub Actions workflow that runs them is planned; once it exists, run it on your PR and link the passing run in the description.
+- The evals for every changed skill pass in CI. Run the `skill-evals` workflow on your PR (see [Run evals in CI](#run-evals-in-ci)) and link the passing run in the description. This is a reviewer convention, not a required status check: the workflow is gated, conditional and costs money, so GitHub does not enforce it.
+
+## Run evals in CI
+
+The `skill-evals` workflow runs the suite on a GitHub runner with `claude plugin eval`. It authenticates with Claude workload identity federation, so no API key is stored in the repo.
+
+- **Approval**: every run waits for a repo owner to approve it (the `skill-evals` environment has required reviewers). The federation rule accepts only that environment's identity, so a workflow edited on a branch cannot get credentials without that approval.
+- **Start a run**: `gh workflow run skill-evals.yml --ref <branch>`, optionally with `-f case='<name glob>'`, `-f model=<model>`, `-f max_cost_usd=<usd>` or `-f runs=<n>`. A run also queues on its own after `markdown-linter` succeeds on a same-repo branch that changes `.agents/` or the workflow. Fork PRs never run it.
+- **Approve**: open the run and choose Review deployments. Read the PR diff first, because the workflow and the `.agents/` scaffold scripts run on the runner.
+- **Results**: the run's job summary shows pass, fail or partial, a table per skill, and the failing graders. The artifact `skill-evals-<run id>` holds `report.html` and `aggregate-result.json`.
+- **Exit codes**: 1 means a case failed or the run hit an error. 2 means a partial run, from the cost ceiling or a rejected credential.
+- **Setup**: a Claude Console admin creates the federation rule and service account, and a repo admin creates the environment and its four `ANTHROPIC_*` variables. The workflow header and the PR that added it list the exact steps.

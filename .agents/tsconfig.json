@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["skills/*/scripts/*.ts"]
+  "include": ["skills/*/scripts/*.ts", "evals/_lib/*.ts"]
 }

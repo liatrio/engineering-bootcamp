@@ -14,6 +14,15 @@
       ],
       "datasourceTemplate": "npm",
       "versioningTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "Claude Code version pinned for the skill evals workflow (no automerge: an owner runs the suite first)",
+      "managerFilePatterns": ["/^\\.github/workflows/skill-evals\\.yml$/"],
+      "matchStrings": ["CLAUDE_CODE_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "@anthropic-ai/claude-code",
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm"
     }
   ],
   "packageRules": [
@@ -45,6 +54,7 @@
     {
       "description": "CDN-loaded libraries: automerge patch only",
       "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["!@anthropic-ai/claude-code"],
       "matchUpdateTypes": ["patch"],
       "automerge": true,
       "labels": ["dependencies", "automerge"]
