@@ -1,4 +1,3 @@
-// webpack.prod.ts
 import { merge } from 'webpack-merge';
 import common from './webpack.common.ts';
 
