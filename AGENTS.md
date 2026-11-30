@@ -34,7 +34,7 @@ Canonical agent instructions for Liatrio's Engineering Bootcamp — a Docsify-ba
 
 Copy these verbatim; do not paraphrase.
 
-- `npm install` — install dependencies (also sets up the Husky git hooks).
+- `npm install` — install dependencies (also sets up the Husky git hooks). Needs Node 22.18+ (see `.nvmrc`), because the hooks and tooling scripts run `.ts` files directly.
 - `npm start` — build dev bundle + serve Docsify on `http://localhost:3000`.
 - `npm run serve:docsify` — serve only, no rebuild.
 - `npm run build:dev` / `npm run build:prod` — webpack builds.
