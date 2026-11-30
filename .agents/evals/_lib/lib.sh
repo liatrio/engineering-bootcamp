@@ -120,12 +120,17 @@ SB
   init_fixture_repo
 }
 
+# write_esm_package: the scratch dir has no root package.json, so a minimal ESM one stands in
+# for the checkout's `"type": "module"`.
+write_esm_package() {
+  printf '{"type": "module"}\n' > .agents/package.json
+}
+
 # install_skill_scripts SKILL: installs a skill's scripts from the checkout into the scratch
-# dir, so `node .agents/skills/<skill>/scripts/...` resolves there. The scratch dir has no
-# root package.json, so a minimal ESM one stands in for the checkout's `"type": "module"`.
+# dir, so `node .agents/skills/<skill>/scripts/...` resolves there.
 install_skill_scripts() {
   mkdir -p ".agents/skills/$1"
-  printf '{"type": "module"}\n' > .agents/package.json
+  write_esm_package
   cp -R "$REPO_ROOT/.agents/skills/$1/scripts" ".agents/skills/$1/scripts"
 }
 
@@ -145,7 +150,7 @@ install_link_checker() {
     exit 1
   fi
   mkdir -p .agents/skills/dead-link-check/scripts
-  printf '{"type": "module"}\n' > .agents/package.json
+  write_esm_package
   cp "$REPO_ROOT/.agents/skills/dead-link-check/scripts/check-links.ts" .agents/skills/dead-link-check/scripts/
   list="$(cd "$REPO_ROOT" && node -e '
     const fs = require("fs"), path = require("path");
