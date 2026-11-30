@@ -27,6 +27,9 @@
     "siblings_only": true,
     "line-length": false,
     "no-space-in-code": false,
+    "no-hard-tabs": {
+        "ignore_code_languages": ["makefile"]
+    },
     "no-duplicate-header": false,
     "header-increment": false,
     "no-blanks-blockquote": false,
