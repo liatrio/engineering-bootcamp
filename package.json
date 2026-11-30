@@ -4,6 +4,9 @@
   "description": "Liatrio Engineering Bootcamp",
   "main": "index.js",
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "directories": {
     "example": "examples"
   },
