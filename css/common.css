@@ -1,6 +1,6 @@
 :root {
-  --font-family: "Open Sans", sans-serif;
-  --font-family-mono: "Inconsolata", monospace;
+  --font-family: 'Open Sans', sans-serif;
+  --font-family-mono: 'Inconsolata', monospace;
   --font-size: 14px;
   --font-weight-mono: 500;
 
@@ -10,12 +10,12 @@
   --callout-tint: 8%;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --callout-tint: 14%;
 }
 
 /* The brand green is 2.9:1 on white, so text in that colour uses a darker shade in light mode. */
-:root:not([data-theme="dark"]) {
+:root:not([data-theme='dark']) {
   --sidebar-link-color-active: #1b7f16;
   --link-color-hover: #1b7f16;
 }
@@ -27,8 +27,8 @@
 }
 
 /* The light and dark variants of an image pair up through these classes. */
-:root:not([data-theme="dark"]) [class*="dark-mode"],
-:root[data-theme="dark"] [class*="light-mode"] {
+:root:not([data-theme='dark']) [class*='dark-mode'],
+:root[data-theme='dark'] [class*='light-mode'] {
   display: none !important;
 }
 
@@ -36,7 +36,7 @@
  * v5's chevron class marks page links that expand to their headings. subMaxLevel is 0,
  * so no page link expands: only chapter groups keep a chevron, plus the active page's dot.
  */
-body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
+body[class*='sidebar-chevron'] .sidebar-nav li:not(.active) > a.page-link {
   background: none;
 }
 
@@ -78,24 +78,24 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
   width: 25%;
 }
 
-[class*="img-left"] {
+[class*='img-left'] {
   float: left;
   margin: 5px 25px 10px 0;
 }
 
-[class*="img-right"] {
+[class*='img-right'] {
   display: inline-block;
   margin: 20px 0px 10px 25px;
 }
 
-[class*="icon"] {
+[class*='icon'] {
   margin: 20px auto;
   display: block;
   width: 25%;
   height: auto;
 }
 
-[class*="img-center"] {
+[class*='img-center'] {
   margin: 40px auto;
   display: block;
   height: auto;
@@ -132,7 +132,7 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
   margin-left: 0.5ex;
 }
 
-#dark_mode input[type="checkbox"] {
+#dark_mode input[type='checkbox'] {
   height: 0;
   width: 0;
   visibility: hidden;
@@ -150,7 +150,7 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
 }
 
 #dark_mode label:after {
-  content: "";
+  content: '';
   position: absolute;
   top: 3px;
   left: 3px;

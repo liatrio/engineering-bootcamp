@@ -24,10 +24,10 @@ Canonical agent instructions for Liatrio's Engineering Bootcamp — a Docsify-ba
 - `.agents/skills/` — Canonical repo skills; list the directory to see what is available. `.claude/skills` and `.github/skills` are symlinks to it; add new skills here only.
 - `examples/` — Runnable code referenced from exercises (Go modules, docker-compose files, etc.).
 - `img/` — Site-wide assets shared across chapters (goal icons, favicon). Section-specific images go in the chapter's `img/` folder.
-- `.husky/pre-commit` — Regenerates the master record (`front-matter-condenser.ts update`), then runs `npm run lint`, the same checks as CI.
+- `.husky/pre-commit` — Regenerates the master record (`front-matter-condenser.ts update`), then runs `npm run lint` (Biome, markdownlint, links, spelling), the same checks as CI.
 - `.husky/front-matter-condenser.ts` — Reconciles section front-matter into `docs/README.md`.
 - `.husky/check-docsify-links.ts` — Link and image checker behind `npm run lint:links`.
-- `.github/workflows/` — CI: `markdown-linter.yml` (markdownlint, links, spelling) and `test-front-matter.yml` (`compare-front-matter`) on PRs; `static.yml` builds and deploys the site to GitHub Pages on push to `master`.
+- `.github/workflows/` — CI: `markdown-linter.yml` (Biome, markdownlint, links, spelling) and `test-front-matter.yml` (`compare-front-matter`) on PRs; `static.yml` builds and deploys the site to GitHub Pages on push to `master`.
 - `STYLE.md` — Contributor style guide (front-matter template, HTML-in-markdown rules, multi-column grids).
 
 ## Commands
@@ -40,7 +40,8 @@ Copy these verbatim; do not paraphrase.
 - `npm run build:dev` / `npm run build:prod` — webpack builds.
 - `npm run typecheck` — `tsc --noEmit` over the TypeScript in `src/`, `.agents/`, and the tooling scripts (`webpack.*.ts`, `.husky/*.ts`). Babel strips types at build time and does not check them.
 - `npm run test:agents` — run the `node --test` suites for the skill scripts under `.agents/skills/`. CI runs it.
-- `npm run lint` — runs `lint:markdown`, `lint:links` and `lint:spelling`. CI runs the same three scripts.
+- `npm run lint` — runs `lint:code`, `lint:markdown`, `lint:links` and `lint:spelling`. CI runs the same four scripts.
+- `npm run lint:code` — Biome (`biome check`) over the TypeScript, JavaScript, JSON and CSS files; config in `biome.json`. Fix formatting and safe lint issues with `npx biome check --write`.
 - `npm run lint:markdown` — markdownlint-cli2 over all `.md` (see `package.json` for excluded directories).
 - `npm run lint:links` — check that every internal link, `#anchor`, and image in `docs/` resolves the way Docsify serves it, and that every file in an `img/` folder is used. Delete an image when you remove its last reference.
 - `npm run lint:spelling` — cspell over all `.md`. Add legitimate new words to `.cspell.json`.
@@ -103,7 +104,7 @@ When multiple valid patterns exist, pick per this table.
 
 ## Do / Don't
 
-- Do run `npm run lint` before pushing. It runs the same markdownlint, link, and spelling checks as CI.
+- Do run `npm run lint` before pushing. It runs the same Biome, markdownlint, link, and spelling checks as CI.
 - Do add every new section to `docs/_sidebar.md` in the same commit that creates the file, so it shows up in navigation and the stats.
 - Do let the pre-commit hook regenerate `docs/README.md`. Don't hand-edit the master-record front-matter block.
 - Do reuse existing category/technology strings. Don't invent variants ("Kubernetes" vs "K8s" fragments the data).
