@@ -3,7 +3,7 @@
 echo "\033[33mStarting front matter precommit hook...\033[0m"
 node .husky/front-matter-condenser.ts update
 
-## Markdown lint, Docsify links and images, and spelling: the same checks CI runs.
+## Biome, markdown lint, Docsify links and images, and spelling: the same checks CI runs.
 echo "\033[33mStarting linter precommit hook...\033[0m"
 npm run lint
 echo "\033[32mLinter passed\033[0m"

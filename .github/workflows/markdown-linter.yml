@@ -21,7 +21,7 @@ jobs:
           node-version: '26'
           cache: npm
       - run: npm ci
-      # Same scripts as `npm run lint` in the pre-commit hook. Each step runs
+      # The first four steps are the scripts `npm run lint` runs in the pre-commit hook. Each step runs
       # even if an earlier one fails, so one CI run reports every problem.
       - name: Code lint and format (Biome)
         run: npm run lint:code
