@@ -3,6 +3,6 @@ declare const EditOnGithubPlugin: {
   create(sourceUrl: string): import("./types").DocsifyPlugin;
 };
 
-// Stylesheets imported for their emitted file only; see webpack.common.js.
+// Stylesheets imported for their emitted file only; see webpack.common.ts.
 declare module 'docsify/dist/themes/*.css';
 declare module 'docsify/dist/themes/addons/*.css';
