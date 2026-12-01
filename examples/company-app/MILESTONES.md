@@ -36,7 +36,7 @@ Add this service, and add `assignments-service` to `frontend-proxy.depends_on`:
     environment:
       <<: *otel
       OTEL_SERVICE_NAME: assignments-service
-      ConnectionStrings__Default: Host=postgres;Database=assignments;Username=postgres;Password=postgres
+      ConnectionStrings__Default: Host=postgres;Database=assignments;Username=assignments_service;Password=assignments_service
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
       EMPLOYEES_URL: http://employees-service:8080
       PROJECTS_URL: http://projects-service:8000

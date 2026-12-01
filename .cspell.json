@@ -187,7 +187,8 @@
     "pydantic",
     "Dtos",
     "readyz",
-    "Unmarshal"
+    "Unmarshal",
+    "PGSQL"
   ],
   "dictionaries": [
     "aws",

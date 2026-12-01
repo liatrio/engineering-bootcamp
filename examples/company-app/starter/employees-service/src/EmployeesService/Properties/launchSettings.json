@@ -7,7 +7,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "PORT": "5101",
-        "ConnectionStrings__Default": "Host=localhost;Port=5433;Database=employees;Username=postgres;Password=postgres",
+        "ConnectionStrings__Default": "Host=localhost;Port=5433;Database=employees;Username=employees_service;Password=employees_service",
         "RABBITMQ_URL": "amqp://guest:guest@localhost:5672/",
         "SEED_DATA": "true"
       }

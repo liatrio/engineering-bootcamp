@@ -24,7 +24,7 @@ services:
     environment:
       <<: *otel
       OTEL_SERVICE_NAME: employees-service
-      ConnectionStrings__Default: Host=postgres;Database=employees;Username=postgres;Password=postgres
+      ConnectionStrings__Default: Host=postgres;Database=employees;Username=employees_service;Password=employees_service
       RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
       FLAGD_HOST: flagd
       SEED_DATA: "true"
@@ -40,7 +40,7 @@ services:
     environment:
       <<: *otel
       OTEL_SERVICE_NAME: projects-service
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/projects
+      DATABASE_URL: postgresql+psycopg://projects_service:projects_service@postgres:5432/projects
       FLAGD_HOST: flagd
       FLAGD_PORT: "8013"
       SEED_DATA: "true"

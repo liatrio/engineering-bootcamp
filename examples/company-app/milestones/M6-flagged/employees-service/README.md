@@ -18,7 +18,7 @@ curl http://localhost:5101/api/employees
 ```sh
 docker build -t employees-service .
 docker run --rm -p 5101:8080 \
-  -e ConnectionStrings__Default="Host=host.docker.internal;Port=5433;Database=employees;Username=postgres;Password=postgres" \
+  -e ConnectionStrings__Default="Host=host.docker.internal;Port=5433;Database=employees;Username=employees_service;Password=employees_service" \
   -e RABBITMQ_URL="amqp://guest:guest@host.docker.internal:5672/" \
   employees-service
 ```
