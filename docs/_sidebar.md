@@ -8,7 +8,7 @@
 
 - [Welcome](/)
 
-- **Chapter 1 - Ways of Working**
+- **Chapter 1**
   - [1.0 - Ways of Working](1-ways-of-working/1.0-overview.md)
   - [1.1 - DevOps](1-ways-of-working/1.1-devops.md)
   - [1.2 - Liatrio's Ways of Working](1-ways-of-working/1.2-liatrio-ways-of-working.md)
