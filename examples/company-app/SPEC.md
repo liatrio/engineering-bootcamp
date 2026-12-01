@@ -17,7 +17,7 @@ This is the single source of truth for the Company app that Chapter 3 of the boo
 
 | Component | Image | Ports (host) | Notes |
 | --- | --- | --- | --- |
-| `postgres` | `postgres:17` | 5433 → 5432 | One server, one database per service: `employees`, `projects`, `assignments`. Created by `infra/postgres/init.sql`. |
+| `postgres` | `postgres:17` | 5433 → 5432 | One server, one database per service: `employees`, `projects`, `assignments`. Each database is owned by its service's login (`employees_service`, `projects_service`, `assignments_service`, password the same as the name), which can connect to no other database. Created by `infra/postgres/init.sql`. The `postgres` superuser is for people administering the server, never for services. |
 | `rabbitmq` | `rabbitmq:4-management` | 5672, 15672 | Management UI at http://localhost:15672 (guest/guest). |
 | `flagd` | `ghcr.io/open-feature/flagd` (pinned) | 8013 | Reads `infra/flagd/flags.flagd.json`. |
 | `otel-lgtm` | `grafana/otel-lgtm` (pinned) | 3001 → 3000, 4317, 4318 | Grafana on **3001** (the docs site uses 3000). |

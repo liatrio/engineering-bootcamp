@@ -14,7 +14,7 @@ You need [uv](https://docs.astral.sh/uv/) and a PostgreSQL database. flagd is op
 
 ```bash
 uv sync
-export DATABASE_URL=postgresql://postgres:postgres@localhost:5433/projects
+export DATABASE_URL=postgresql://projects_service:projects_service@localhost:5433/projects
 uv run python -m app            # http://localhost:8000/docs
 ```
 
@@ -25,7 +25,7 @@ On startup, the service runs the Alembic migrations and inserts the seed rows if
 ```bash
 docker build -t projects-service .
 docker run --rm -p 5102:8000 \
-  -e DATABASE_URL=postgresql://postgres:postgres@host.docker.internal:5433/projects \
+  -e DATABASE_URL=postgresql://projects_service:projects_service@host.docker.internal:5433/projects \
   -e OTEL_SDK_DISABLED=true \
   projects-service
 ```
