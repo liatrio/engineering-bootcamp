@@ -9,7 +9,12 @@ on:
     types: [opened, labeled]
   # Runs from the default branch's copy of this file, with a write-capable token.
   workflow_run:
-    workflows: ["Playwright Test", "markdown-linter"]
+    workflows:
+      - Playwright Test
+      - markdown-linter
+      - Test Front Matter
+      - Verify Actions Lockfile
+      - Dependency Review
     types: [completed]
 
 permissions: {}
@@ -43,7 +48,6 @@ jobs:
       - name: Open issue unless one is already open
         run: |
           set -euo pipefail
-          key="dependency-triage-pr-${PR_NUMBER}"
           marker="<!-- dependency-triage: PR-${PR_NUMBER} -->"
 
           # List rather than search: search indexes new issues slowly.
@@ -61,7 +65,6 @@ jobs:
 
           body=$(printf '%s\n' \
             "${marker}" \
-            "Tracking key: \`${key}\`" \
             "" \
             "Pull request: ${PR_URL}" \
             "" \
@@ -82,36 +85,45 @@ jobs:
       github.event.workflow_run.conclusion == 'failure' &&
       startsWith(github.event.workflow_run.head_branch, 'renovate/') &&
       github.event.workflow_run.head_repository.full_name == github.repository
-    # One triage at a time per branch (no cancel, so none is lost); when
-    # Playwright and markdown-linter both fail, the second run sees the issue
-    # the first created and skips.
+    # Shares the PR marker with the investigate job so a PR gets one issue.
+    # Serialized per PR (or per branch when no PR is attached) without cancelling,
+    # so a second failing workflow sees the first one's issue.
     concurrency:
-      group: dependency-triage-branch-${{ github.event.workflow_run.head_branch }}
+      group: dependency-triage-pr-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_branch }}
       cancel-in-progress: false
     permissions:
       issues: write
+      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
       RUN_URL: ${{ github.event.workflow_run.html_url }}
       RUN_NAME: ${{ github.event.workflow_run.name }}
     steps:
       - name: Open issue unless one is already open
         run: |
           set -euo pipefail
-          # Branch names contain slashes; build a token for the tracking key.
-          slug=$(printf '%s' "${HEAD_BRANCH}" | tr -c 'A-Za-z0-9\n' '-')
-          key="dependency-triage-branch-${slug}"
-          marker="<!-- dependency-triage: ${HEAD_BRANCH} -->"
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${HEAD_BRANCH}" --state open \
+              --json number --jq '.[0].number // empty')
+          fi
+          if [ -n "${PR_NUMBER}" ]; then
+            id="PR-${PR_NUMBER}"
+          else
+            id="branch-$(printf '%s' "${HEAD_BRANCH}" | tr -c 'A-Za-z0-9\n' '-')"
+          fi
+          marker="<!-- dependency-triage: ${id} -->"
 
           # List rather than search: search indexes new issues slowly.
           existing=$(gh issue list --state open --label dependencies \
             --limit 200 --json number,body \
-            | jq --arg marker "${marker}" \
-              '[.[] | select(.body | contains($marker))] | length')
-          if [ "${existing}" -gt 0 ]; then
-            echo "Open issue already exists for ${HEAD_BRANCH}; skipping."
+            | jq -r --arg marker "${marker}" \
+              '[.[] | select(.body | contains($marker))][0].number // empty')
+          if [ -n "${existing}" ]; then
+            gh issue comment "${existing}" \
+              --body "Workflow \"${RUN_NAME}\" failed on \`${HEAD_BRANCH}\`: ${RUN_URL}"
             exit 0
           fi
 
@@ -120,7 +132,6 @@ jobs:
 
           body=$(printf '%s\n' \
             "${marker}" \
-            "Tracking key: \`${key}\`" \
             "" \
             "Workflow \"${RUN_NAME}\" failed on \`${HEAD_BRANCH}\`." \
             "" \
