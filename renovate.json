@@ -54,7 +54,7 @@
       "matchCurrentVersion": "/^0\\./",
       "matchUpdateTypes": ["minor"],
       "automerge": false,
-      "addLabels": ["needs-investigation"]
+      "labels": ["dependencies", "needs-investigation"]
     }
   ],
   "vulnerabilityAlerts": {
