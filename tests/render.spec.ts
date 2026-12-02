@@ -1,9 +1,5 @@
 import { expect, type Page, type TestInfo, test } from '@playwright/test';
 
-// Lightweight smoke test: it checks that the site's main moving parts load without errors
-// after a dependency change. It does not read every page or exercise every plugin.
-// Each test attaches a screenshot to the Playwright report as evidence that it ran.
-
 const HOME = '/';
 const SECTION = '/#/1-introduction/1.0-overview.md';
 const QUIZ = '/#/2-version-control/2.2.2-actions.md';

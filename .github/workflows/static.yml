@@ -28,8 +28,6 @@ concurrency:
 jobs:
   # Single deploy job since we're just deploying
   deploy:
-    # Deploy only a successful Playwright Test run of a push to this repo (not a PR run,
-    # not a fork), or a manual dispatch.
     if: >-
       ${{ github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&

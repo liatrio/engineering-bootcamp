@@ -1,7 +1,3 @@
-# High-level smoke test only. It loads the home page, a section page and a quiz page, and
-# toggles the sidebar and dark mode, failing on any page error, console error or failed request.
-# Passing does not prove a dependency update is safe. For an update that could change behavior
-# or appearance, click through the affected pages with `npm start` before approving.
 name: Playwright Test
 
 on:
@@ -45,7 +41,6 @@ jobs:
           {
             echo "### Playwright Test: high-level smoke check"
             echo
-            echo "Covers the home page charts, one section page, one quiz, the sidebar toggle and dark mode."
             echo "Screenshots are in the \`playwright-report\` artifact (open \`index.html\`, then a test)."
             echo
             echo "> [!NOTE]"

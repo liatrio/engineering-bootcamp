@@ -18,13 +18,21 @@ jobs:
   investigate:
     name: Open investigation issue
     runs-on: ubuntu-latest
+    # Renovate adds several labels at once and GitHub sends one `labeled` event
+    # per label, so only the needs-investigation label (or PR creation) starts
+    # a run. The concurrency group serializes any remaining overlap per PR; the
+    # queued run then sees the issue the first one created.
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.user.login == 'renovate[bot]' &&
+      (github.event.action == 'opened' ||
+        github.event.label.name == 'needs-investigation') &&
       contains(github.event.pull_request.labels.*.name, 'needs-investigation')
+    concurrency:
+      group: dependency-triage-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     permissions:
       issues: write
-      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -38,10 +46,11 @@ jobs:
           key="dependency-triage-pr-${PR_NUMBER}"
           marker="<!-- dependency-triage: PR-${PR_NUMBER} -->"
 
-          # Search narrows candidates; the exact marker check makes it robust.
-          existing=$(gh issue list --state open --search "\"${key}\" in:body" \
-            --json number,body \
-            --jq "[.[] | select(.body | contains(\"${marker}\"))] | length")
+          # List rather than search: search indexes new issues slowly.
+          existing=$(gh issue list --state open --label dependencies \
+            --limit 200 --json number,body \
+            | jq --arg marker "${marker}" \
+              '[.[] | select(.body | contains($marker))] | length')
           if [ "${existing}" -gt 0 ]; then
             echo "Open issue already exists for PR #${PR_NUMBER}; skipping."
             exit 0
@@ -71,10 +80,16 @@ jobs:
     if: >-
       github.event_name == 'workflow_run' &&
       github.event.workflow_run.conclusion == 'failure' &&
-      startsWith(github.event.workflow_run.head_branch, 'renovate/')
+      startsWith(github.event.workflow_run.head_branch, 'renovate/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    # One triage at a time per branch (no cancel, so none is lost); when
+    # Playwright and markdown-linter both fail, the second run sees the issue
+    # the first created and skips.
+    concurrency:
+      group: dependency-triage-branch-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
     permissions:
       issues: write
-      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -85,14 +100,16 @@ jobs:
       - name: Open issue unless one is already open
         run: |
           set -euo pipefail
-          # Branch names contain slashes; build a search-friendly token.
+          # Branch names contain slashes; build a token for the tracking key.
           slug=$(printf '%s' "${HEAD_BRANCH}" | tr -c 'A-Za-z0-9\n' '-')
           key="dependency-triage-branch-${slug}"
           marker="<!-- dependency-triage: ${HEAD_BRANCH} -->"
 
-          existing=$(gh issue list --state open --search "\"${key}\" in:body" \
-            --json number,body \
-            --jq "[.[] | select(.body | contains(\"${marker}\"))] | length")
+          # List rather than search: search indexes new issues slowly.
+          existing=$(gh issue list --state open --label dependencies \
+            --limit 200 --json number,body \
+            | jq --arg marker "${marker}" \
+              '[.[] | select(.body | contains($marker))] | length')
           if [ "${existing}" -gt 0 ]; then
             echo "Open issue already exists for ${HEAD_BRANCH}; skipping."
             exit 0
