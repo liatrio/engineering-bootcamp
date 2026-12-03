@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 namespace EmployeesService.Features.Employees;
 
 /// <summary>
-/// Test support for Pact provider verification (Chapter 3.4.6). The Pact
+/// Test support for Pact provider verification (Chapter 4.3.6). The Pact
 /// verifier calls this before each interaction to put the service into the
 /// state the consumer's contract assumes. Off unless ENABLE_PROVIDER_STATES=true,
 /// because an endpoint that wipes the table must never be reachable in production.

@@ -1,6 +1,6 @@
 # Assignments service design
 
-**Status:** agreed in 3.2, to be built in 3.3. **Owner:** the team.
+**Status:** agreed in 4.1, to be built in 4.2. **Owner:** the team.
 
 An assignment says that an employee works on a project, in a role, for a share
 of their time, from a start date to an optional end date. It is the only part
@@ -90,7 +90,7 @@ All errors are Problem Details. The detailed sketch is
    refused, 5xx after retries) is 503. We never save an assignment we could not
    check.
 
-Added test-first in 3.4 (not in the first version):
+Added test-first in 4.3 (not in the first version):
 
 4. An employee's total `allocationPercent` across assignments whose date
    ranges overlap must stay at or below 100, otherwise 409.
@@ -122,7 +122,7 @@ exchange, routing key = type.
 | Consume | `employee.deleted` | `{ "id": "uuid" }` | Delete every assignment for that employee. Durable queue `assignments.employee-deleted`, bound with key `employee.deleted`. Ack after the delete; deleting nothing is fine (idempotent). |
 
 Publishing after commit means a crash between the two loses the event. We
-accept that for now; the transactional outbox is the fix (3.3.6).
+accept that for now; the transactional outbox is the fix (4.2.6).
 
 ## Configuration
 

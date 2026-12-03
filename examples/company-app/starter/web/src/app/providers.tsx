@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ApiError } from '../lib/api';
 
 // Retrying a 4xx never helps, and a 502 means the proxy has no upstream (for example the
-// assignments-service before Chapter 3.3). Retry anything else once.
+// assignments-service before Chapter 4.2). Retry anything else once.
 function isRetryable(error: unknown): boolean {
   if (!(error instanceof ApiError)) return true;
   return !(error.status >= 400 && error.status < 500) && error.status !== 502;
