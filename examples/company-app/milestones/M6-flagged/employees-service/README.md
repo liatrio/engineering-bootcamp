@@ -1,6 +1,6 @@
 # employees-service
 
-The Company app's Employees API: create, read, update, and delete employees, and announce every change on RabbitMQ. It is a .NET 10 ASP.NET Core service with controllers, EF Core, and PostgreSQL, and it is the example to copy when you build your own .NET service (assignments) later in Chapter 3.
+The Company app's Employees API: create, read, update, and delete employees, and announce every change on RabbitMQ. It is a .NET 10 ASP.NET Core service with controllers, EF Core, and PostgreSQL, and it is the example to copy when you build your own .NET service (assignments) later in Chapter 4.
 
 The contract (endpoints, JSON, errors, events, seed data) lives in [`../../SPEC.md`](../../SPEC.md). The committed [`openapi.yaml`](openapi.yaml) describes the HTTP API, and the running service serves the same document at `/openapi/v1.json` (and `/openapi/v1.yaml`).
 

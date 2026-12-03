@@ -1,4 +1,4 @@
-# Design sketch for assignments-service, written before any code (3.2).
+# Design sketch for assignments-service, written before any code (4.1).
 # Once the service exists, this file is replaced by the document the running
 # service serves at /openapi/v1.yaml.
 openapi: 3.1.1

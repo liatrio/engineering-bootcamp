@@ -35,7 +35,7 @@ dotnet run --project src/AssignmentsService      # Properties/launchSettings.jso
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector, for example `http://otel-lgtm:4318`; unset means no export | unset |
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` in compose | SDK default |
 
-Compose also sets `SEED_DATA=false` (there is no seed data) and `FLAGD_HOST`, used from Chapter 3.6.
+Compose also sets `SEED_DATA=false` (there is no seed data) and `FLAGD_HOST`, used from Chapter 4.5.
 
 ## Behaviour
 

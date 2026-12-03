@@ -1,4 +1,4 @@
-# Copied from employees-service; you'll write your own in Chapter 4.4.
+# Copied from employees-service; you'll write your own in Chapter 5.4.
 # Only the project name changed.
 
 # Build stage: the full SDK, used only to compile. None of it ships.

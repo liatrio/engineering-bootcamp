@@ -3,7 +3,7 @@ using AssignmentsService.Infrastructure.Errors;
 namespace AssignmentsService.Tests.Features.Assignments;
 
 /// <summary>
-/// The two rules added in Chapter 3.4.2, written test-first: each test here was
+/// The two rules added in Chapter 4.3.2, written test-first: each test here was
 /// red before the code in AssignmentService made it green.
 /// </summary>
 public sealed class AssignmentRulesTests : ServiceTestContext
