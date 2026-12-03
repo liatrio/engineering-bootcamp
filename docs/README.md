@@ -1940,17 +1940,17 @@ docs/9-platform-engineering/9.2-platforms.md:
 
 ## Introduction
 
-Welcome! You must be here because you're interested in DevOps. Don't worry, we'll get to that in a moment! First, let's briefly go over some details.
+Welcome! This bootcamp is about how modern software gets built and delivered: how teams organize their work, how code is versioned, designed, and tested, and how it is packaged, released, and run on cloud infrastructure and platforms. First, a few details.
 
 "1.0" can be referred to as "Chapter One," while "1.2" can be referred to as "Chapter One, Section Two."
 
 ## Target Audience
 
-This Engineering Bootcamp is used as an introduction to DevOps for Liatrio's apprentices. Therefore, there are deliverables at the end of each section and knowledge checks sprinkled throughout that help guide the apprentices' training. However, anyone can go through the Engineering Bootcamp. Feel free to ignore the deliverables, knowledge checks, etc. This bootcamp also assumes the bootcamper is using a Mac for the deliverables.
+Liatrio uses this Engineering Bootcamp to introduce its apprentices to modern software development and delivery. That's why each section ends with deliverables and has knowledge checks along the way to guide the apprentices' training. Anyone can work through it, though: feel free to skip the deliverables and knowledge checks. The deliverables assume you're using a Mac.
 
 ## Disclaimer
 
-This bootcamp alone will by no means make anyone an expert on DevOps; that's where real, in-the-field experience engineering and shadowing come in. However, this bootcamp is a great start for anyone entering the world of DevOps! It is recommended that anyone going through this bootcamp have a mentor to fill in the gaps of information and answer questions, as well. Also, many of the exercises proposed in this bootcamp have no solution listed. This is because it is up to the bootcamper to come up with the solution on their own. So, if you're wondering where a solution to an exercise is - there is likely none; that's up to you!
+This bootcamp alone won't make anyone an expert at building and delivering software. That takes experience on real projects, working alongside experienced engineers. It is a solid start, though, and it works best with a mentor who can fill in gaps and answer questions. Many exercises don't come with a solution, on purpose: working one out yourself is part of the exercise. If you're wondering where the solution to an exercise is, there probably isn't one.
 
 ## Learning Goals
 
