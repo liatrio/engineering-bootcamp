@@ -14,7 +14,7 @@ namespace AssignmentsService.Tests;
 /// <summary>
 /// Boots the real app in memory with fakes at every edge: storage, the two
 /// services it calls, and RabbitMQ. Each test gets a fresh factory (see
-/// AssignmentsApiTests), so no state leaks between tests: the lesson of 3.4.4.
+/// AssignmentsApiTests), so no state leaks between tests: the lesson of 4.3.4.
 /// </summary>
 public sealed class ComponentTestApp : WebApplicationFactory<Program>
 {

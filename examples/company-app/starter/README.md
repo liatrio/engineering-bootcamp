@@ -8,7 +8,7 @@ A small company directory, built as several services in different languages:
 | [`employees-service`](employees-service/) | .NET 10 | Employees, publishes `employee.*` events | http://localhost:5101/api/employees |
 | [`projects-service`](projects-service/) | Python (FastAPI) | Projects | http://localhost:5102/api/projects |
 | [`notifications-service`](notifications-service/) | Go | Listens to events and shows a feed | http://localhost:5104/api/notifications |
-| `assignments-service` | .NET 10 | **You build this one** in Chapter 3.3 of the bootcamp | http://localhost:5103/api/assignments |
+| `assignments-service` | .NET 10 | **You build this one** in Chapter 4.2 of the bootcamp | http://localhost:5103/api/assignments |
 
 Supporting pieces, all in [`compose.yaml`](compose.yaml): PostgreSQL (one database per service), RabbitMQ, flagd (feature flags), Grafana's `otel-lgtm` stack (logs, metrics, traces), and an nginx `frontend-proxy` that puts everything behind one address.
 

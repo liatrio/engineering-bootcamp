@@ -14,7 +14,7 @@ test.afterEach(async ({ request }) => {
   projectName = undefined;
 });
 
-// Added in 3.4.7: the starter only covered creating an employee.
+// Added in 4.3.7: the starter only covered creating an employee.
 test('create a project and see it in the list', async ({ page }) => {
   // Project names are unique, and the database outlives the test, so make one per run.
   const name = `E2E Project ${Date.now()}`;
@@ -26,7 +26,7 @@ test('create a project and see it in the list', async ({ page }) => {
   await page.getByLabel('Name').fill(name);
   await page.getByLabel('Description').fill('Created by the Playwright journey');
   await page.getByLabel('Start date').fill('2026-06-01');
-  // New projects start as "planned": the status rule (3.4.2) only allows moving forward.
+  // New projects start as "planned": the status rule (4.3.2) only allows moving forward.
   await expect(page.getByLabel('Status')).toHaveValue('planned');
   await page.getByRole('button', { name: 'Create project' }).click();
 

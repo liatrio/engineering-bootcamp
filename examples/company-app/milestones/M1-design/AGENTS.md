@@ -13,7 +13,7 @@ this file in the same pull request.
 | Path | What it is | Stack |
 | --- | --- | --- |
 | `employees-service/` | Employees API, `/api/employees`, port 5101 | .NET 10, ASP.NET Core controllers, EF Core, PostgreSQL |
-| `projects-service/` | Projects API, `/api/projects`, port 5102 | Python 3.13, FastAPI, SQLAlchemy 2, PostgreSQL |
+| `projects-service/` | Projects API, `/api/projects`, port 5102 | Python 4.12, FastAPI, SQLAlchemy 2, PostgreSQL |
 | `assignments-service/` | Assignments API, `/api/assignments`, port 5103 (**ours to build**) | .NET 10, same patterns as employees-service |
 | `notifications-service/` | Reads every event, serves `/api/notifications`, port 5104 | Go, `net/http`, RabbitMQ |
 | `web/` | The UI | React + TypeScript (Vite), TanStack Query |
@@ -32,7 +32,7 @@ The .NET column applies to `employees-service` and `assignments-service`.
 | Concern | .NET services | Web | Why |
 | --- | --- | --- | --- |
 | Routing | Controllers, `[ApiController]`, attribute routes `api/<plural-noun>`; OpenAPI at `/openapi/v1.json`, committed as `openapi.yaml` | One router in `app/router.tsx`; features export routes | Every service serves its full path, so the proxy passes requests through unchanged and a service works the same called directly. |
-| Auth | Optional shared bearer token (`AUTH_TOKEN`) checked by middleware on `/api/*`; health and OpenAPI stay open | The API client attaches the token when configured | Off in Chapter 3 so nothing gets in the way of learning; the seam exists for Chapter 7. |
+| Auth | Optional shared bearer token (`AUTH_TOKEN`) checked by middleware on `/api/*`; health and OpenAPI stay open | The API client attaches the token when configured | Off in Chapter 4 so nothing gets in the way of learning; the seam exists for Chapter 8. |
 | Validation | Data annotations on request DTOs; `[ApiController]` returns 400 Problem Details with camelCase `errors` keys | react-hook-form + zod | The UI can show each server error next to the right field. |
 | Error handling | One `IExceptionHandler`: `NotFoundException` → 404, `ConflictException` → 409, everything else → 500 with no stack trace | One `api()` client throws `ApiError` from Problem Details | Features throw; one place decides the status code, so every error has the same RFC 9457 shape. |
 | Data access | One `DbContext` per service, EF Core migrations committed and applied on startup; services use a thin store interface | `api()` + TanStack Query | Each service owns its database. Nobody reads another service's tables; they call its API. |

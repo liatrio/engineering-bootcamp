@@ -1,6 +1,6 @@
 # Company App Specification
 
-This is the single source of truth for the Company app that Chapter 3 of the bootcamp is built around. Every service, test, compose file, and doc page follows it. If code and this file disagree, fix one of them in the same change.
+This is the single source of truth for the Company app that Chapter 4 of the bootcamp is built around. Every service, test, compose file, and doc page follows it. If code and this file disagree, fix one of them in the same change.
 
 ## Services
 
@@ -9,7 +9,7 @@ This is the single source of truth for the Company app that Chapter 3 of the boo
 | `frontend-proxy` | nginx | 8080 | **8080** | routes everything below |
 | `web` | React + TypeScript (Vite build, served by nginx) | 8080 | — | `/` |
 | `employees-service` | .NET 10, ASP.NET Core controllers, EF Core, PostgreSQL | 8080 | 5101 | `/api/employees` |
-| `projects-service` | Python 3.13, FastAPI, SQLAlchemy 2, PostgreSQL | 8000 | 5102 | `/api/projects` |
+| `projects-service` | Python 4.12, FastAPI, SQLAlchemy 2, PostgreSQL | 8000 | 5102 | `/api/projects` |
 | `assignments-service` | .NET 10 (**built by learners**, reference in `milestones/`) | 8080 | 5103 | `/api/assignments` |
 | `notifications-service` | Go, `net/http`, `amqp091-go` | 8080 | 5104 | `/api/notifications` |
 
@@ -52,7 +52,7 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
   | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` | — |
   | `SEED_DATA` | Insert seed rows on startup when the table is empty | `true` |
   | `ENABLE_PROVIDER_STATES` | Expose the Pact provider-state endpoint | `false` |
-  | `AUTH_TOKEN` | When set, every `/api/*` request needs `Authorization: Bearer <token>`. Unset means no auth. Off in Chapter 3; Chapter 7.3 switches it on. | unset |
+  | `AUTH_TOKEN` | When set, every `/api/*` request needs `Authorization: Bearer <token>`. Unset means no auth. Off in Chapter 4; Chapter 8.3 switches it on. | unset |
 
 - **Health:**
   - `GET /healthz`: liveness. 200 `{"status":"ok"}` if the process is up. Checks nothing else.
@@ -78,7 +78,7 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
   - `PUT` replaces every writable field and returns 200 with the body.
   - `DELETE` returns 204. Deleting an unknown ID returns 404.
 
-  These match what a Terraform provider needs (Chapter 7.3): create, read by ID (`terraform import`), update, and delete.
+  These match what a Terraform provider needs (Chapter 8.3): create, read by ID (`terraform import`), update, and delete.
 
 - **OpenAPI:** each service commits its document at `openapi.yaml` in the service root, kept in sync with the code. .NET and FastAPI also serve it live: .NET at `/openapi/v1.json`, FastAPI at `/openapi.json`.
 
@@ -152,7 +152,7 @@ Layout: `app/` with `routers/`, `services/`, `repositories/`, `models.py` (SQLAl
 - An employee or project that doesn't exist in its service returns 400, with `errors.employeeId` or `errors.projectId`.
 - The same employee and project assigned twice returns 409.
 - If Employees or Projects is unavailable, the service returns 503 Problem Details.
-- **Added in M3 by TDD (3.4.2), not in M2:**
+- **Added in M3 by TDD (4.3.2), not in M2:**
   - an employee's total `allocationPercent` across overlapping assignments must be 100 or less (otherwise 409);
   - `endDate`, when set, must come after `startDate` (otherwise 400).
 
@@ -188,7 +188,7 @@ Layout: `app/` with `routers/`, `services/`, `repositories/`, `models.py` (SQLAl
 | `assignment.created` | assignments-service | full assignment |
 
 - Assignments consumes `employee.deleted` (queue `assignments.employee-deleted`) and deletes that employee's assignments.
-- Publishing happens after the database commit. The dual-write gap is taught in 3.3.6; the outbox pattern is named but not built.
+- Publishing happens after the database commit. The dual-write gap is taught in 4.2.6; the outbox pattern is named but not built.
 
 ## Pact provider states
 
@@ -218,20 +218,20 @@ The starters are complete and best-practice, apart from these small, documented 
 
 | Section | Service | Gap |
 | --- | --- | --- |
-| 3.3.2 | projects | `GET /api/projects` has no `?status=` filter |
-| 3.3.3 | employees | `EmployeeService` calls `DateTime.UtcNow` directly instead of an injected `TimeProvider` |
-| 3.4.2 | projects | No status-transition rule, and no test for one. Learners add, test-first: `planned → active → completed` only, never backwards; an invalid move returns 409. |
-| 3.4.3 | employees | Service tests can't control timestamps (follows from 3.3.3); learners use `FakeTimeProvider` |
-| 3.4.4 | employees | Component tests share **one static in-memory fake repository**, so results depend on test order. No test for `DELETE` of an unknown ID. |
-| 3.4.5 | notifications | The integration test (Testcontainers RabbitMQ, build tag `integration`) covers only a valid message. Nothing proves against a real broker that a malformed message is dropped from the queue and the consumer keeps processing other event types. |
-| 3.4.6 | web → projects | The Pact consumer covers `GET /api/projects` and `GET /api/projects/{id}`, but not `POST /api/projects`, which the UI uses |
-| 3.4.7 | web | Playwright covers creating an employee, not creating a project |
-| 3.4.8 | projects | Coverage threshold set to 80%; `services/project_service.py` has an untested error branch |
-| 3.4.9 | projects | ruff runs a minimal rule set; learners enable `B` (bugbear) and fix what it finds (one finding is planted) |
-| 3.5 | projects | No custom business metric (employees has `company.employees.created`; projects has nothing similar) |
-| 3.5.3 | notifications | A malformed message is logged at error level and dropped, but its consumer span isn't marked as an error (no `RecordError`, no error status), so the trace looks healthy |
-| 3.6 | employees | No flag around event publishing. Learners add an ops flag, `employee-events`, as a kill switch. |
+| 4.2.2 | projects | `GET /api/projects` has no `?status=` filter |
+| 4.2.3 | employees | `EmployeeService` calls `DateTime.UtcNow` directly instead of an injected `TimeProvider` |
+| 4.3.2 | projects | No status-transition rule, and no test for one. Learners add, test-first: `planned → active → completed` only, never backwards; an invalid move returns 409. |
+| 4.3.3 | employees | Service tests can't control timestamps (follows from 4.2.3); learners use `FakeTimeProvider` |
+| 4.3.4 | employees | Component tests share **one static in-memory fake repository**, so results depend on test order. No test for `DELETE` of an unknown ID. |
+| 4.3.5 | notifications | The integration test (Testcontainers RabbitMQ, build tag `integration`) covers only a valid message. Nothing proves against a real broker that a malformed message is dropped from the queue and the consumer keeps processing other event types. |
+| 4.3.6 | web → projects | The Pact consumer covers `GET /api/projects` and `GET /api/projects/{id}`, but not `POST /api/projects`, which the UI uses |
+| 4.3.7 | web | Playwright covers creating an employee, not creating a project |
+| 4.3.8 | projects | Coverage threshold set to 80%; `services/project_service.py` has an untested error branch |
+| 4.3.9 | projects | ruff runs a minimal rule set; learners enable `B` (bugbear) and fix what it finds (one finding is planted) |
+| 4.4 | projects | No custom business metric (employees has `company.employees.created`; projects has nothing similar) |
+| 4.4.3 | notifications | A malformed message is logged at error level and dropped, but its consumer span isn't marked as an error (no `RecordError`, no error status), so the trace looks healthy |
+| 4.5 | employees | No flag around event publishing. Learners add an ops flag, `employee-events`, as a kill switch. |
 
 ## Versions
 
-Pin exact versions when building, and record them in `README.md`. Targets: .NET 10, EF Core 10, Npgsql 10; Python 3.13, FastAPI, SQLAlchemy 2, pydantic-settings, pytest; Go (latest stable); Node 24 LTS, React 19, Vite, TanStack Query 5, Vitest, Playwright; PactNet 5.x, pact-python 3.x, `@pact-foundation/pact` 13.x+ (all on the Rust core); Testcontainers for .NET 4.x; OpenFeature .NET 2.x with the flagd provider; xUnit v3 (or the version the templates use).
+Pin exact versions when building, and record them in `README.md`. Targets: .NET 10, EF Core 10, Npgsql 10; Python 4.12, FastAPI, SQLAlchemy 2, pydantic-settings, pytest; Go (latest stable); Node 24 LTS, React 19, Vite, TanStack Query 5, Vitest, Playwright; PactNet 5.x, pact-python 3.x, `@pact-foundation/pact` 13.x+ (all on the Rust core); Testcontainers for .NET 4.x; OpenFeature .NET 2.x with the flagd provider; xUnit v3 (or the version the templates use).

@@ -35,10 +35,222 @@ docs/1-ways-of-working/1.4-pairprogramming.md:
 docs/1-ways-of-working/1.5-external-resources.md:
   category: Fundamentals
   estReadingMinutes: 50
-docs/2-version-control/2.0-overview.md:
+docs/10-platform-engineering/10.0-overview.md:
+  category: Platform Engineering
+  estReadingMinutes: 15
+docs/10-platform-engineering/10.1-backstage.md:
+  category: Platform Engineering
+  estReadingMinutes: 20
+  exercises:
+    - name: Create a GitHub Organization
+      description: >
+        This exercise involves creating a GitHub Organization to simulate an
+        integrated SCM environment, similar to what you would find in a
+        real-world development ecosystem. Each student will create their own
+        GitHub Organization following the provided instructions.
+      estMinutes: 30
+      technologies:
+        - GitHub
+    - name: Stand up local instance of Backstage
+      description: >
+        Students will set up a local instance of Backstage by following the
+        official Getting Started guide. This exercise covers starting the local
+        instance, familiarizing with the UI, and customizing the appearance of
+        the Backstage instance including logo and application name changes.
+        Extra credit is given for applying a custom theme. The customized
+        instance should then be pushed to a repo in the newly created GitHub
+        Organization.
+      estMinutes: 60
+      technologies:
+        - Backstage
+        - Docker
+    - name: Configure Authentication via GitHub
+      description: >
+        This exercise focuses on configuring authentication for the Backstage
+        instance using GitHub. Students will create an OAuth app within their
+        GitHub Organization and integrate it with Backstage for authentication
+        purposes. This includes not storing secrets in plain text and ensuring
+        secure authentication practices. Verification of login functionality
+        through GitHub is the final step to confirm successful integration.
+      estMinutes: 120
+      technologies:
+        - Backstage
+        - GitHub
+docs/10-platform-engineering/10.1.1-software-catalog.md:
+  category: Platform Engineering
+  estReadingMinutes: 20
+  exercises:
+    - name: Entity Registration
+      description: >
+        This exercise instructs students to register an entity to their local
+        Backstage instance.  The entity should correspond to a repo belonging to
+        a GitHub organization that the student owns.  This exercise will require
+        students to configure their Backstage instance to have the permissions
+        needed to access their GitHub organization and will help pave the way
+        for the following exercise.
+      estMinutes: 20
+      technologies:
+        - Backstage
+        - GitHub
+    - name: Catalog Ingestion
+      description: >
+        Students will configure their Backstage instance to automatically
+        perform read operations on a given GitHub organization and ingest
+        `catalog-info.yaml` files existing in that organization in order to
+        automatically register entities.  They will need to configure GitHub as
+        a catalog and ensure that their Backstage instance combs their
+        organization for the correct file(s) at an appropriate interval.
+      estMinutes: 80
+      technologies:
+        - Backstage
+        - GitHub
+    - name: Dependency Graphs
+      description: >
+        Students will fork two interdependent repos to their organization and
+        ensure that their Backstage instance recognizes the two repos while also
+        displaying the repos' interdependence via the "Relations" section of
+        their overviews in the UI.  This requires a thorough understanding of
+        the available fields in `catalog-info.yaml` files along with a Backstage
+        app's configuration file.
+      estMinutes: 120
+      technologies:
+        - Backstage
+        - GitHub
+    - name: OpenAPI Definitions
+      description: >
+        Here, students are required to provide an OpenAPI specification which
+        their Backstage instance can ingest and associate with a definition for
+        an API having source code in a repo owned by the student's
+        organization.  Students may use a repo that already has an OpenAPI spec
+        file or they may generate the necessary spec data from an API.
+      estMinutes: 30
+      technologies:
+        - Backstage
+        - GitHub
+docs/10-platform-engineering/10.1.2-techdocs.md:
+  category: Platform Engineering
+  estReadingMinutes: 10
+  exercises:
+    - name: Enable Documentation for an Existing Entity
+      description: >
+        This exercise instructs students to add the bare minimum amount of files
+        needed for their Backstage instance to generate an MkDocs site and
+        associate it with an entity in their Software Catalog.  Extra credit is
+        offered for studying Backstage's ability to search within TechDocs
+        stored in the Catalog -- the basic setup we point students towards in
+        this exercise can lead to a search-related bug which is valuable for
+        understanding the different ways Backstage can be configured to manage
+        TechDocs.
+      estMinutes: 40
+      technologies:
+        - GitHub
+        - Backstage
+docs/10-platform-engineering/10.1.3-software-templates.md:
+  category: Platform Engineering
+  estReadingMinutes: 20
+  exercises:
+    - name: Create a Simple Template
+      description: >
+        This exercise involves writing a custom Software Template and
+        configuring Backstage to register it as an entity that can be used from
+        the UI, and then using the template to publish a new repo in a GitHub
+        organization.  This can be achieved by following two separate guides in
+        Spotify's official Backstage docs: one for writing the Software
+        Template, and the other for providing Backstage with the necessary
+        permissions to publish new GitHub repos using the Template.  Some extra
+        time is allotted for misc. debugging, since it seems that Backstage is
+        in a transitory period and there's no telling whether their guides will
+        remain accurate.
+      estMinutes: 45
+      technologies:
+        - Backstage
+        - GitHub
+    - name: Write a Custom Action
+      description: >
+        Students are to become acquainted with the Scaffold plugin and extend
+        this plugin by writing a custom action which can be used in the custom
+        template they wrote in the previous exercise.  Some special instructions
+        are provided because the only available official guides are outdated.
+      estMinutes: 60
+      technologies:
+        - Backstage
+        - GitHub
+docs/10-platform-engineering/10.1.4-plugins.md:
+  category: Platform Engineering
+  estReadingMinutes: 10
+  exercises:
+    - name: Explore the Plugin Directory
+      description: >
+        Students receive an introduction to Backstage's plugin directory by
+        adding a plugin from the directory to their Backstage instance.  They
+        are encouraged to look through the plugin's source code and gain a basic
+        understanding of how it works.
+      estMinutes: 30
+      technologies:
+        - Backstage
+        - GitHub
+    - name: Write a Custom Plugin
+      description: >
+        Students will create their own Backstage plugin that exists outside of
+        Backstage's repo so it can be easily imported into any Backstage
+        instance.
+      estMinutes: 3000
+      technologies:
+        - Backstage
+        - TypeScript
+        - GitHub
+docs/10-platform-engineering/10.2-platforms.md:
+  category: Platform Engineering
+  estReadingMinutes: 15
+  exercises:
+    - name: Create a TVP (Thinnest Viable Platform)
+      description: >
+        Students will use Terraform, Terragrunt and a library/deploy repo
+        structure to create a core EKS platform with ArgoCD and External Secrets
+        Operators
+      estMinutes: 3000
+      technologies:
+        - AWS
+        - Terraform
+        - Terragrunt
+        - Kubernetes
+        - ArgoCD
+        - ExternalSecrets
+docs/2-the-basics/2.1-unix.md:
+  category: Fundamentals
+  estReadingMinutes: 30
+docs/2-the-basics/2.2-vim.md:
+  category: Fundamentals
+  estReadingMinutes: 15
+  exercises:
+    - name: hello vim
+      description: create a file in Vim
+      estMinutes: 5
+      technologies:
+        - Vim
+docs/2-the-basics/2.3-installations.md:
+  category: Fundamentals
+  estReadingMinutes: 10
+docs/2-the-basics/2.4-passwords-and-keys.md:
+  category: Fundamentals
+  estReadingMinutes: 10
+  exercises:
+    - name: hello ssh
+      description: create ssh keypair and ssh to a host
+      estMinutes: 15
+      technologies:
+        - ssh
+docs/2-the-basics/2.5-networking.md:
+  category: Fundamentals
+  estReadingMinutes: 10
+  exercises:
+    - name: hello network
+      description: explore the network of your local computer
+      estMinutes: 15
+docs/3-version-control/3.0-overview.md:
   category: Version Control
   estReadingMinutes: 5
-docs/2-version-control/2.1.1-git-basics.md:
+docs/3-version-control/3.1.1-git-basics.md:
   category: Version Control
   estReadingMinutes: 10
   exercises:
@@ -47,7 +259,7 @@ docs/2-version-control/2.1.1-git-basics.md:
       estMinutes: 30
       technologies:
         - Git
-docs/2-version-control/2.1.2-branching.md:
+docs/3-version-control/3.1.2-branching.md:
   category: Version Control
   estReadingMinutes: 20
   exercises:
@@ -56,7 +268,7 @@ docs/2-version-control/2.1.2-branching.md:
       estMinutes: 30
       technologies:
         - Git
-docs/2-version-control/2.1.3-conflicts-and-reversals.md:
+docs/3-version-control/3.1.3-conflicts-and-reversals.md:
   category: Version Control
   estReadingMinutes: 10
   exercises:
@@ -70,7 +282,7 @@ docs/2-version-control/2.1.3-conflicts-and-reversals.md:
       estMinutes: 30
       technologies:
         - Git
-docs/2-version-control/2.2.2-actions.md:
+docs/3-version-control/3.2.2-actions.md:
   category: CI/CD
   estReadingMinutes: 20
   exercises:
@@ -96,7 +308,7 @@ docs/2-version-control/2.2.2-actions.md:
       estMinutes: 240
       technologies:
         - GitHub Actions
-docs/2-version-control/2.2.3-projects.md:
+docs/3-version-control/3.2.3-projects.md:
   category: Agile Development
   estReadingMinutes: 5
   exercises:
@@ -107,7 +319,7 @@ docs/2-version-control/2.2.3-projects.md:
       estMinutes: 80
       technologies:
         - GitHub Projects
-docs/2-version-control/2.2.4-apis.md:
+docs/3-version-control/3.2.4-apis.md:
   category: Fundamentals
   estReadingMinutes: 30
   exercises:
@@ -119,7 +331,7 @@ docs/2-version-control/2.2.4-apis.md:
       technologies:
         - APIs
         - Javascript
-docs/2-version-control/2.2.5-security.md:
+docs/3-version-control/3.2.5-security.md:
   category: Fundamentals
   estReadingMinutes: 30
   exercises:
@@ -142,7 +354,7 @@ docs/2-version-control/2.2.5-security.md:
       estMinutes: 20
       technologies:
         - GitHub Security
-docs/2-version-control/2.3-versioning.md:
+docs/3-version-control/3.3-versioning.md:
   category: Version Control
   estReadingMinutes: 5
   exercises:
@@ -153,41 +365,10 @@ docs/2-version-control/2.3-versioning.md:
       estMinutes: 30
       technologies:
         - Docker
-docs/3-application-development/3.0-overview.md:
+docs/4-application-development/4.0-overview.md:
   category: Software Development
   estReadingMinutes: 10
-docs/3-application-development/3.1.1-unix.md:
-  category: Fundamentals
-  estReadingMinutes: 30
-docs/3-application-development/3.1.2-vim.md:
-  category: Fundamentals
-  estReadingMinutes: 15
-  exercises:
-    - name: hello vim
-      description: create a file in Vim
-      estMinutes: 5
-      technologies:
-        - Vim
-docs/3-application-development/3.1.3-installations.md:
-  category: Fundamentals
-  estReadingMinutes: 10
-docs/3-application-development/3.1.4-passwords-and-keys.md:
-  category: Fundamentals
-  estReadingMinutes: 10
-  exercises:
-    - name: hello ssh
-      description: create ssh keypair and ssh to a host
-      estMinutes: 15
-      technologies:
-        - ssh
-docs/3-application-development/3.1.5-networking.md:
-  category: Fundamentals
-  estReadingMinutes: 10
-  exercises:
-    - name: hello network
-      description: explore the network of your local computer
-      estMinutes: 15
-docs/3-application-development/3.2-application-architecture.md:
+docs/4-application-development/4.1-application-architecture.md:
   category: Software Development
   estReadingMinutes: 15
   exercises:
@@ -203,7 +384,7 @@ docs/3-application-development/3.2-application-architecture.md:
         - GitHub
         - RabbitMQ
         - Grafana
-docs/3-application-development/3.2.1-foundational-layers.md:
+docs/4-application-development/4.1.1-foundational-layers.md:
   category: Software Development
   estReadingMinutes: 25
   exercises:
@@ -218,7 +399,7 @@ docs/3-application-development/3.2.1-foundational-layers.md:
         - React
         - TypeScript
         - Python
-docs/3-application-development/3.2.2-vertical-slices.md:
+docs/4-application-development/4.1.2-vertical-slices.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -233,7 +414,7 @@ docs/3-application-development/3.2.2-vertical-slices.md:
         - .NET
         - React
         - Design Patterns
-docs/3-application-development/3.2.3-microservices-and-service-boundaries.md:
+docs/4-application-development/4.1.3-microservices-and-service-boundaries.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -248,7 +429,7 @@ docs/3-application-development/3.2.3-microservices-and-service-boundaries.md:
         - PostgreSQL
         - RabbitMQ
         - Design Patterns
-docs/3-application-development/3.2.4-service-communication.md:
+docs/4-application-development/4.1.4-service-communication.md:
   category: Software Development
   estReadingMinutes: 25
   exercises:
@@ -264,7 +445,7 @@ docs/3-application-development/3.2.4-service-communication.md:
         - React
         - RabbitMQ
         - OpenAPI
-docs/3-application-development/3.3-building-a-service.md:
+docs/4-application-development/4.2-building-a-service.md:
   category: Software Development
   estReadingMinutes: 10
   exercises:
@@ -277,7 +458,7 @@ docs/3-application-development/3.3-building-a-service.md:
       technologies:
         - GitHub
         - .NET
-docs/3-application-development/3.3.1-scaffolding-a-web-api.md:
+docs/4-application-development/4.2.1-scaffolding-a-web-api.md:
   category: Software Development
   estReadingMinutes: 15
   exercises:
@@ -292,7 +473,7 @@ docs/3-application-development/3.3.1-scaffolding-a-web-api.md:
         - .NET
         - Docker
         - Docker Compose
-docs/3-application-development/3.3.2-controllers-endpoints-and-api-design.md:
+docs/4-application-development/4.2.2-controllers-endpoints-and-api-design.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -307,7 +488,7 @@ docs/3-application-development/3.3.2-controllers-endpoints-and-api-design.md:
         - .NET
         - Python
         - OpenAPI
-docs/3-application-development/3.3.3-dependency-injection-and-solid.md:
+docs/4-application-development/4.2.3-dependency-injection-and-solid.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -321,7 +502,7 @@ docs/3-application-development/3.3.3-dependency-injection-and-solid.md:
       technologies:
         - .NET
         - Design Patterns
-docs/3-application-development/3.3.4-data-and-persistence.md:
+docs/4-application-development/4.2.4-data-and-persistence.md:
   category: Software Development
   estReadingMinutes: 25
   exercises:
@@ -336,7 +517,7 @@ docs/3-application-development/3.3.4-data-and-persistence.md:
         - .NET
         - EF Core
         - PostgreSQL
-docs/3-application-development/3.3.5-calling-other-services.md:
+docs/4-application-development/4.2.5-calling-other-services.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -350,7 +531,7 @@ docs/3-application-development/3.3.5-calling-other-services.md:
       technologies:
         - .NET
         - Docker Compose
-docs/3-application-development/3.3.6-publishing-and-consuming-events.md:
+docs/4-application-development/4.2.6-publishing-and-consuming-events.md:
   category: Software Development
   estReadingMinutes: 20
   exercises:
@@ -365,10 +546,10 @@ docs/3-application-development/3.3.6-publishing-and-consuming-events.md:
         - .NET
         - RabbitMQ
         - Go
-docs/3-application-development/3.4-code-quality.md:
+docs/4-application-development/4.3-code-quality.md:
   category: Software Quality
   estReadingMinutes: 12
-docs/3-application-development/3.4.1-testing-concepts.md:
+docs/4-application-development/4.3.1-testing-concepts.md:
   category: Software Quality
   estReadingMinutes: 20
   exercises:
@@ -383,7 +564,7 @@ docs/3-application-development/3.4.1-testing-concepts.md:
         - Python
         - Go
         - TypeScript
-docs/3-application-development/3.4.10-test-automation.md:
+docs/4-application-development/4.3.10-test-automation.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -398,7 +579,7 @@ docs/3-application-development/3.4.10-test-automation.md:
         - GitHub Actions
         - GitHub
         - Docker Compose
-docs/3-application-development/3.4.11-sonarqube.md:
+docs/4-application-development/4.3.11-sonarqube.md:
   category: Software Quality
   estReadingMinutes: 12
   exercises:
@@ -413,7 +594,7 @@ docs/3-application-development/3.4.11-sonarqube.md:
         - GitHub Actions
         - .NET
         - Docker
-docs/3-application-development/3.4.12-code-review.md:
+docs/4-application-development/4.3.12-code-review.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -425,7 +606,7 @@ docs/3-application-development/3.4.12-code-review.md:
       estMinutes: 45
       technologies:
         - GitHub
-docs/3-application-development/3.4.13-pre-commit.md:
+docs/4-application-development/4.3.13-pre-commit.md:
   category: Software Quality
   estReadingMinutes: 12
   exercises:
@@ -441,7 +622,7 @@ docs/3-application-development/3.4.13-pre-commit.md:
         - Git
         - Python
         - .NET
-docs/3-application-development/3.4.2-unit-testing.md:
+docs/4-application-development/4.3.2-unit-testing.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -457,7 +638,7 @@ docs/3-application-development/3.4.2-unit-testing.md:
         - Python
         - pytest
         - TDD
-docs/3-application-development/3.4.3-test-doubles.md:
+docs/4-application-development/4.3.3-test-doubles.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -470,7 +651,7 @@ docs/3-application-development/3.4.3-test-doubles.md:
       estMinutes: 45
       technologies:
         - .NET
-docs/3-application-development/3.4.4-component-testing.md:
+docs/4-application-development/4.3.4-component-testing.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -483,7 +664,7 @@ docs/3-application-development/3.4.4-component-testing.md:
       estMinutes: 45
       technologies:
         - .NET
-docs/3-application-development/3.4.5-integration-testing.md:
+docs/4-application-development/4.3.5-integration-testing.md:
   category: Software Quality
   estReadingMinutes: 10
   exercises:
@@ -501,7 +682,7 @@ docs/3-application-development/3.4.5-integration-testing.md:
         - RabbitMQ
         - Testcontainers
         - Docker
-docs/3-application-development/3.4.6-contract-testing.md:
+docs/4-application-development/4.3.6-contract-testing.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -520,7 +701,7 @@ docs/3-application-development/3.4.6-contract-testing.md:
         - pytest
         - TypeScript
         - Docker
-docs/3-application-development/3.4.7-end-to-end-testing.md:
+docs/4-application-development/4.3.7-end-to-end-testing.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -534,7 +715,7 @@ docs/3-application-development/3.4.7-end-to-end-testing.md:
         - Playwright
         - TypeScript
         - Docker Compose
-docs/3-application-development/3.4.8-code-coverage.md:
+docs/4-application-development/4.3.8-code-coverage.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -550,7 +731,7 @@ docs/3-application-development/3.4.8-code-coverage.md:
         - pytest
         - .NET
         - Testcontainers
-docs/3-application-development/3.4.9-code-styling.md:
+docs/4-application-development/4.3.9-code-styling.md:
   category: Software Quality
   estReadingMinutes: 15
   exercises:
@@ -566,7 +747,7 @@ docs/3-application-development/3.4.9-code-styling.md:
         - .NET
         - Go
         - TypeScript
-docs/3-application-development/3.5-observability.md:
+docs/4-application-development/4.4-observability.md:
   category: Observability
   estReadingMinutes: 15
   exercises:
@@ -586,7 +767,7 @@ docs/3-application-development/3.5-observability.md:
         - Python
         - Go
         - React
-docs/3-application-development/3.5.1-logging.md:
+docs/4-application-development/4.4.1-logging.md:
   category: Observability
   estReadingMinutes: 10
   exercises:
@@ -604,7 +785,7 @@ docs/3-application-development/3.5.1-logging.md:
         - .NET
         - Python
         - Go
-docs/3-application-development/3.5.2-metrics.md:
+docs/4-application-development/4.4.2-metrics.md:
   category: Observability
   estReadingMinutes: 12
   exercises:
@@ -622,7 +803,7 @@ docs/3-application-development/3.5.2-metrics.md:
         - .NET
         - Python
         - pytest
-docs/3-application-development/3.5.3-tracing.md:
+docs/4-application-development/4.4.3-tracing.md:
   category: Observability
   estReadingMinutes: 12
   exercises:
@@ -641,7 +822,7 @@ docs/3-application-development/3.5.3-tracing.md:
         - .NET
         - Go
         - RabbitMQ
-docs/3-application-development/3.5.4-opentelemetry.md:
+docs/4-application-development/4.4.4-opentelemetry.md:
   category: Observability
   estReadingMinutes: 15
   exercises:
@@ -660,7 +841,7 @@ docs/3-application-development/3.5.4-opentelemetry.md:
         - Docker Compose
         - k6
         - .NET
-docs/3-application-development/3.6-feature-flags.md:
+docs/4-application-development/4.5-feature-flags.md:
   category: Software Development
   estReadingMinutes: 12
   exercises:
@@ -677,7 +858,7 @@ docs/3-application-development/3.6-feature-flags.md:
         - .NET
         - Python
         - Docker Compose
-docs/3-application-development/3.6.1-flag-types.md:
+docs/4-application-development/4.5.1-flag-types.md:
   category: Software Development
   estReadingMinutes: 10
   exercises:
@@ -693,7 +874,7 @@ docs/3-application-development/3.6.1-flag-types.md:
         - flagd
         - .NET
         - Docker Compose
-docs/3-application-development/3.6.2-rollouts-and-experiments.md:
+docs/4-application-development/4.5.2-rollouts-and-experiments.md:
   category: Software Development
   estReadingMinutes: 10
   exercises:
@@ -708,7 +889,7 @@ docs/3-application-development/3.6.2-rollouts-and-experiments.md:
         - OpenFeature
         - flagd
         - .NET
-docs/3-application-development/3.6.3-openfeature.md:
+docs/4-application-development/4.5.3-openfeature.md:
   category: Software Development
   estReadingMinutes: 12
   exercises:
@@ -727,10 +908,10 @@ docs/3-application-development/3.6.3-openfeature.md:
         - Tempo
         - .NET
         - Python
-docs/4-virtual-machines-containers/4.0-overview.md:
+docs/5-virtual-machines-containers/5.0-overview.md:
   category: Virtualization
   estReadingMinutes: 5
-docs/4-virtual-machines-containers/4.1-golden-images.md:
+docs/5-virtual-machines-containers/5.1-golden-images.md:
   category: Virtualization
   estReadingMinutes: 15
   exercises:
@@ -751,7 +932,7 @@ docs/4-virtual-machines-containers/4.1-golden-images.md:
         - VMWare Fusion
         - Packer
         - Debian
-docs/4-virtual-machines-containers/4.2-local-development.md:
+docs/5-virtual-machines-containers/5.2-local-development.md:
   category: Virtualization
   estReadingMinutes: 15
   exercises:
@@ -766,7 +947,7 @@ docs/4-virtual-machines-containers/4.2-local-development.md:
         - Vagrant
         - Packer
         - Debian
-docs/4-virtual-machines-containers/4.3-managing-infrastructure.md:
+docs/5-virtual-machines-containers/5.3-managing-infrastructure.md:
   category: Virtualization
   estReadingMinutes: 10
   exercises:
@@ -780,7 +961,7 @@ docs/4-virtual-machines-containers/4.3-managing-infrastructure.md:
         - Debian
         - GitHub Actions
         - Nexus OSS
-docs/4-virtual-machines-containers/4.4-containers.md:
+docs/5-virtual-machines-containers/5.4-containers.md:
   category: Containerization
   estReadingMinutes: 20
   exercises:
@@ -798,7 +979,7 @@ docs/4-virtual-machines-containers/4.4-containers.md:
         - Docker
         - GitHub Actions
         - Nexus OSS
-docs/4-virtual-machines-containers/4.5.1-docker-compose.md:
+docs/5-virtual-machines-containers/5.5.1-docker-compose.md:
   category: Container Orchestration
   estReadingMinutes: 5
   exercises:
@@ -812,7 +993,7 @@ docs/4-virtual-machines-containers/4.5.1-docker-compose.md:
         - Docker Compose
         - GitHub Actions
         - Nexus OSS
-docs/4-virtual-machines-containers/4.5.2-kubernetes.md:
+docs/5-virtual-machines-containers/5.5.2-kubernetes.md:
   category: Container Orchestration
   estReadingMinutes: 15
   exercises:
@@ -828,7 +1009,7 @@ docs/4-virtual-machines-containers/4.5.2-kubernetes.md:
         - Kubernetes
         - GitHub Actions
         - Nexus OSS
-docs/4-virtual-machines-containers/4.5.3-tilt.md:
+docs/5-virtual-machines-containers/5.5.3-tilt.md:
   category: Container Orchestration
   estReadingMinutes: 20
   exercises:
@@ -867,16 +1048,16 @@ docs/4-virtual-machines-containers/4.5.3-tilt.md:
         - Tilt
         - Kubernetes
         - k3d
-docs/5-cloud-computing/5.0-overview.md:
+docs/6-cloud-computing/6.0-overview.md:
   category: Cloud Computing
   estReadingMinutes: 30
-docs/5-cloud-computing/5.1.1-aws.md:
+docs/6-cloud-computing/6.1.1-aws.md:
   category: Cloud Computing
   estReadingMinutes: 60
-docs/5-cloud-computing/5.1.2-azure.md:
+docs/6-cloud-computing/6.1.2-azure.md:
   category: Cloud Computing
   estReadingMinutes: 30
-docs/5-cloud-computing/5.2.1-s3-cloudfront.md:
+docs/6-cloud-computing/6.2.1-s3-cloudfront.md:
   category: Cloud Computing
   estReadingMinutes: 20
   exercises:
@@ -893,7 +1074,7 @@ docs/5-cloud-computing/5.2.1-s3-cloudfront.md:
         - AWS S3
         - AWS
         - CloudFront
-docs/5-cloud-computing/5.2.2-ec2.md:
+docs/6-cloud-computing/6.2.2-ec2.md:
   category: Cloud Computing
   estReadingMinutes: 30
   exercises:
@@ -906,7 +1087,7 @@ docs/5-cloud-computing/5.2.2-ec2.md:
         - AWS
         - EC2
         - Jenkins
-docs/5-cloud-computing/5.2.3-auto-scaling.md:
+docs/6-cloud-computing/6.2.3-auto-scaling.md:
   category: Cloud Computing
   estReadingMinutes: 20
   exercises:
@@ -945,14 +1126,14 @@ docs/5-cloud-computing/5.2.3-auto-scaling.md:
         - AWS Launch Templates
         - AWS Auto Scaling Groups
         - AWS ELB
-docs/5-cloud-computing/5.2.4-aws-packer.md:
+docs/6-cloud-computing/6.2.4-aws-packer.md:
   category: Cloud Computing
   estReadingMinutes: 20
   exercises:
     - name: Creating a custom AMI
       description: >-
         Create an AMI with Packer that creates a provisioned machine like the
-        one you made in exercise 1 from 5.2.3. Create a Launch Template and Auto
+        one you made in exercise 1 from 6.2.3. Create a Launch Template and Auto
         Scaling group to leverage your new AMI via the AWS cli
       estMinutes: 180
       technologies:
@@ -961,7 +1142,7 @@ docs/5-cloud-computing/5.2.4-aws-packer.md:
         - AWS Launch Templates
         - AWS Auto Scaling Groups
         - Packer
-docs/5-cloud-computing/5.2.5-lambda.md:
+docs/6-cloud-computing/6.2.5-lambda.md:
   category: Cloud Computing
   estReadingMinutes: 20
   exercises:
@@ -976,7 +1157,25 @@ docs/5-cloud-computing/5.2.5-lambda.md:
         - AWS Lambda
         - AWS S3
         - AWS DynamoDB
-docs/5-cloud-computing/5.2.6-ecs.md:
+docs/6-cloud-computing/6.2.6-ecs.md:
+  category: Cloud Computing
+  estReadingMinutes: 10
+  exercises:
+    - name: DevOps Knowledge Share in ECS
+      description: >-
+        Containerizing a UI and API that communicate together. Create an IAM
+        role with ECS and ECR services. Push images to ECR. Create a cluster
+        with ECS. Create a Launch Template and Auto Scaling Group to connect to
+        this ECS cluster. Configure the ECS cluster to run your application.
+      estMinutes: 720
+      technologies:
+        - AWS
+        - AWS ECR
+        - AWS ECS
+        - Docker
+        - AWS Auto Scaling Group
+        - AWS Launch Template
+docs/6-cloud-computing/6.2.7-eks.md:
   category: Cloud Computing
   estReadingMinutes: 20
   exercises:
@@ -1022,7 +1221,7 @@ docs/5-cloud-computing/5.2.6-ecs.md:
         - AWS
         - AWS EKS
         - Kubernetes
-docs/5-cloud-computing/5.3.1-storage-accounts.md:
+docs/6-cloud-computing/6.3.1-storage-accounts.md:
   category: Cloud Computing
   estReadingMinutes: 10
   exercises:
@@ -1036,7 +1235,7 @@ docs/5-cloud-computing/5.3.1-storage-accounts.md:
         - Azure Blob Storage
         - Azure CDN
         - Angular
-docs/5-cloud-computing/5.3.2-virtual-machines.md:
+docs/6-cloud-computing/6.3.2-virtual-machines.md:
   category: Cloud Computing
   estReadingMinutes: 10
   exercises:
@@ -1050,7 +1249,7 @@ docs/5-cloud-computing/5.3.2-virtual-machines.md:
         - Azure VM
         - NGINX
         - cloud-init
-docs/5-cloud-computing/5.3.3-vmss.md:
+docs/6-cloud-computing/6.3.3-vmss.md:
   category: Cloud Computing
   estReadingMinutes: 15
   exercises:
@@ -1066,21 +1265,21 @@ docs/5-cloud-computing/5.3.3-vmss.md:
         - Azure Storage Account
         - Node.js
         - cloud-init
-docs/5-cloud-computing/5.3.4-az-packer.md:
+docs/6-cloud-computing/6.3.4-az-packer.md:
   category: Cloud Computing
   estReadingMinutes: 5
   exercises:
     - name: Create Shared Image Gallery with custom Azure VM image
       description: >-
         Create a Shared Image Gallery and put a custom Azure VM image in it.
-        Then redo the exercise in 5.3.2 with the custom image.
+        Then redo the exercise in 6.3.2 with the custom image.
       estMinutes: 360
       technologies:
         - Azure
         - Packer
         - Shared Image Gallery
         - Azure VM
-docs/5-cloud-computing/5.3.5-aci.md:
+docs/6-cloud-computing/6.3.5-aci.md:
   category: Cloud Computing
   estReadingMinutes: 10
   exercises:
@@ -1095,7 +1294,7 @@ docs/5-cloud-computing/5.3.5-aci.md:
         - Azure Container Registry (ACR)
         - Docker
         - Node.js
-docs/5-cloud-computing/5.3.6-aks.md:
+docs/6-cloud-computing/6.3.6-aks.md:
   category: Cloud Computing
   estReadingMinutes: 10
   exercises:
@@ -1109,7 +1308,7 @@ docs/5-cloud-computing/5.3.6-aks.md:
         - Azure Kubernetes Service (AKS)
         - Azure Container Registry (ACR)
         - Node.js
-docs/5-cloud-computing/5.3.7-app-service.md:
+docs/6-cloud-computing/6.3.7-app-service.md:
   category: Cloud Computing
   estReadingMinutes: 10
   exercises:
@@ -1120,7 +1319,7 @@ docs/5-cloud-computing/5.3.7-app-service.md:
         - Azure
         - Azure App Service
         - Azure CLI
-docs/5-cloud-computing/5.4-hello-devops.md:
+docs/6-cloud-computing/6.4-hello-devops.md:
   category: Agile Development
   estReadingMinutes: 5
   exercises:
@@ -1129,7 +1328,7 @@ docs/5-cloud-computing/5.4-hello-devops.md:
         Using what you have leanred thus far create a production ready
         application
       estMinutes: 3000
-docs/6-release-management/6.1.1-maven.md:
+docs/7-release-management/7.1.1-maven.md:
   category: CI/CD
   estReadingMinutes: 20
   exercises:
@@ -1140,7 +1339,7 @@ docs/6-release-management/6.1.1-maven.md:
       estMinutes: 60
       technologies:
         - Maven
-docs/6-release-management/6.1.2-maven-integration.md:
+docs/7-release-management/7.1.2-maven-integration.md:
   category: CI/CD
   estReadingMinutes: 30
   exercises:
@@ -1156,7 +1355,7 @@ docs/6-release-management/6.1.2-maven-integration.md:
         - Maven
         - GitHub Actions
         - Nexus OSS
-docs/6-release-management/6.1.3-make.md:
+docs/7-release-management/7.1.3-make.md:
   category: CI/CD
   estReadingMinutes: 20
   exercises:
@@ -1169,7 +1368,7 @@ docs/6-release-management/6.1.3-make.md:
       estMinutes: 60
       technologies:
         - Make
-docs/6-release-management/6.1.4-npm.md:
+docs/7-release-management/7.1.4-npm.md:
   category: CI/CD
   estReadingMinutes: 15
   exercises:
@@ -1182,7 +1381,7 @@ docs/6-release-management/6.1.4-npm.md:
         - npm
         - Node.js
         - Java
-docs/6-release-management/6.1.5-go-releaser.md:
+docs/7-release-management/7.1.5-go-releaser.md:
   category: CI/CD
   estReadingMinutes: 5
   exercises:
@@ -1196,7 +1395,7 @@ docs/6-release-management/6.1.5-go-releaser.md:
         - Go Releaser
         - GitHub
         - GitHub Actions
-docs/6-release-management/6.2.1-docker.md:
+docs/7-release-management/7.2.1-docker.md:
   category: Container Orchestration
   estReadingMinutes: 10
   exercises:
@@ -1211,7 +1410,7 @@ docs/6-release-management/6.2.1-docker.md:
         - Dockerhub
         - GitHub
         - GitHub Actions
-docs/6-release-management/6.2.2-helm.md:
+docs/7-release-management/7.2.2-helm.md:
   category: Container Orchestration
   estReadingMinutes: 15
   exercises:
@@ -1250,7 +1449,7 @@ docs/6-release-management/6.2.2-helm.md:
         - Kubernetes
         - Docker
         - GitHub
-docs/7-infrastructure-configuration-management/7.1.1-terraform-getting-started.md:
+docs/8-infrastructure-configuration-management/8.1.1-terraform-getting-started.md:
   category: Infrastructure as Code
   estReadingMinutes: 45
   exercises:
@@ -1263,7 +1462,7 @@ docs/7-infrastructure-configuration-management/7.1.1-terraform-getting-started.m
         - Terraform
         - AWS
         - Azure
-docs/7-infrastructure-configuration-management/7.1.2-terraform-backends.md:
+docs/8-infrastructure-configuration-management/8.1.2-terraform-backends.md:
   category: Infrastructure as Code
   estReadingMinutes: 20
   exercises:
@@ -1293,7 +1492,7 @@ docs/7-infrastructure-configuration-management/7.1.2-terraform-backends.md:
       technologies:
         - Terraform
         - GitHub Actions
-docs/7-infrastructure-configuration-management/7.1.3-terraform-modules.md:
+docs/8-infrastructure-configuration-management/8.1.3-terraform-modules.md:
   category: Infrastructure as Code
   estReadingMinutes: 15
   exercises:
@@ -1312,7 +1511,7 @@ docs/7-infrastructure-configuration-management/7.1.3-terraform-modules.md:
       technologies:
         - Terraform
         - AWS S3
-docs/7-infrastructure-configuration-management/7.2-ansible.md:
+docs/8-infrastructure-configuration-management/8.2-ansible.md:
   category: Infrastructure as Code
   estReadingMinutes: 15
   exercises:
@@ -1353,7 +1552,7 @@ docs/7-infrastructure-configuration-management/7.2-ansible.md:
         - Ansible
         - AWS EC2
         - GitHub self-hosted runner
-docs/7-infrastructure-configuration-management/7.3-terraform-providers.md:
+docs/8-infrastructure-configuration-management/8.3-terraform-providers.md:
   category: Infrastructure as Code
   estReadingMinutes: 20
   exercises:
@@ -1397,10 +1596,10 @@ docs/7-infrastructure-configuration-management/7.3-terraform-providers.md:
       technologies:
         - Terraform
         - Go
-docs/8-kubernetes-container-orchestration/8.1-kubectl-ref.md:
+docs/9-kubernetes-container-orchestration/9.1-kubectl-ref.md:
   category: Container Orchestration
   estReadingMinutes: 120
-docs/8-kubernetes-container-orchestration/8.2-volumes.md:
+docs/9-kubernetes-container-orchestration/9.2-volumes.md:
   category: Container Orchestration
   estReadingMinutes: 10
   exercises:
@@ -1421,7 +1620,7 @@ docs/8-kubernetes-container-orchestration/8.2-volumes.md:
       technologies:
         - Kubernetes
         - Jenkins
-docs/8-kubernetes-container-orchestration/8.2.1-stateful-sets.md:
+docs/9-kubernetes-container-orchestration/9.2.1-stateful-sets.md:
   category: Container Orchestration
   estReadingMinutes: 10
   exercises:
@@ -1433,7 +1632,7 @@ docs/8-kubernetes-container-orchestration/8.2.1-stateful-sets.md:
       technologies:
         - Kubernetes
         - StatefulSets
-docs/8-kubernetes-container-orchestration/8.3-probes.md:
+docs/9-kubernetes-container-orchestration/9.3-probes.md:
   category: Container Orchestration
   estReadingMinutes: 10
   exercises:
@@ -1462,7 +1661,7 @@ docs/8-kubernetes-container-orchestration/8.3-probes.md:
       estMinutes: 45
       technologies:
         - Kubernetes
-docs/8-kubernetes-container-orchestration/8.4-rbac.md:
+docs/9-kubernetes-container-orchestration/9.4-rbac.md:
   category: Container Orchestration
   estReadingMinutes: 15
   exercises:
@@ -1484,7 +1683,7 @@ docs/8-kubernetes-container-orchestration/8.4-rbac.md:
       technologies:
         - Docker
         - Kubernetes
-docs/8-kubernetes-container-orchestration/8.5-hpas.md:
+docs/9-kubernetes-container-orchestration/9.5-hpas.md:
   category: Container Orchestration
   estReadingMinutes: 15
   exercises:
@@ -1518,7 +1717,7 @@ docs/8-kubernetes-container-orchestration/8.5-hpas.md:
       technologies:
         - Docker
         - Kubernetes
-docs/8-kubernetes-container-orchestration/8.6-keda.md:
+docs/9-kubernetes-container-orchestration/9.6-keda.md:
   category: Container Orchestration
   estReadingMinutes: 20
   exercises:
@@ -1574,7 +1773,7 @@ docs/8-kubernetes-container-orchestration/8.6-keda.md:
         - KEDA
         - Redis
         - k6
-docs/8-kubernetes-container-orchestration/8.7-webhooks.md:
+docs/9-kubernetes-container-orchestration/9.7-webhooks.md:
   category: Container Orchestration
   estReadingMinutes: 15
   exercises:
@@ -1604,7 +1803,7 @@ docs/8-kubernetes-container-orchestration/8.7-webhooks.md:
       technologies:
         - Kubernetes
         - Python
-docs/8-kubernetes-container-orchestration/8.7.1-validating-admission-policy.md:
+docs/9-kubernetes-container-orchestration/9.7.1-validating-admission-policy.md:
   category: Container Orchestration
   estReadingMinutes: 35
   exercises:
@@ -1638,7 +1837,7 @@ docs/8-kubernetes-container-orchestration/8.7.1-validating-admission-policy.md:
         - Kubernetes
         - ValidatingAdmissionPolicy
         - CEL
-docs/8-kubernetes-container-orchestration/8.8.1-kustomize.md:
+docs/9-kubernetes-container-orchestration/9.8.1-kustomize.md:
   category: Container Orchestration
   estReadingMinutes: 20
   exercises:
@@ -1693,7 +1892,7 @@ docs/8-kubernetes-container-orchestration/8.8.1-kustomize.md:
       technologies:
         - Kubernetes
         - Kustomize
-docs/8-kubernetes-container-orchestration/8.8.2-helm.md:
+docs/9-kubernetes-container-orchestration/9.8.2-helm.md:
   category: Container Orchestration
   estReadingMinutes: 5
   exercises:
@@ -1713,7 +1912,7 @@ docs/8-kubernetes-container-orchestration/8.8.2-helm.md:
         - Kubernetes
         - Helm
         - Kustomize
-docs/8-kubernetes-container-orchestration/8.9-controllers.md:
+docs/9-kubernetes-container-orchestration/9.9-controllers.md:
   category: Container Orchestration
   estReadingMinutes: 45
   exercises:
@@ -1743,187 +1942,6 @@ docs/8-kubernetes-container-orchestration/8.9-controllers.md:
         - Kubernetes
         - k3d
         - client-go
-docs/9-platform-engineering/9.0-overview.md:
-  category: Platform Engineering
-  estReadingMinutes: 15
-docs/9-platform-engineering/9.1-backstage.md:
-  category: Platform Engineering
-  estReadingMinutes: 20
-  exercises:
-    - name: Create a GitHub Organization
-      description: >
-        This exercise involves creating a GitHub Organization to simulate an
-        integrated SCM environment, similar to what you would find in a
-        real-world development ecosystem. Each student will create their own
-        GitHub Organization following the provided instructions.
-      estMinutes: 30
-      technologies:
-        - GitHub
-    - name: Stand up local instance of Backstage
-      description: >
-        Students will set up a local instance of Backstage by following the
-        official Getting Started guide. This exercise covers starting the local
-        instance, familiarizing with the UI, and customizing the appearance of
-        the Backstage instance including logo and application name changes.
-        Extra credit is given for applying a custom theme. The customized
-        instance should then be pushed to a repo in the newly created GitHub
-        Organization.
-      estMinutes: 60
-      technologies:
-        - Backstage
-        - Docker
-    - name: Configure Authentication via GitHub
-      description: >
-        This exercise focuses on configuring authentication for the Backstage
-        instance using GitHub. Students will create an OAuth app within their
-        GitHub Organization and integrate it with Backstage for authentication
-        purposes. This includes not storing secrets in plain text and ensuring
-        secure authentication practices. Verification of login functionality
-        through GitHub is the final step to confirm successful integration.
-      estMinutes: 120
-      technologies:
-        - Backstage
-        - GitHub
-docs/9-platform-engineering/9.1.1-software-catalog.md:
-  category: Platform Engineering
-  estReadingMinutes: 20
-  exercises:
-    - name: Entity Registration
-      description: >
-        This exercise instructs students to register an entity to their local
-        Backstage instance.  The entity should correspond to a repo belonging to
-        a GitHub organization that the student owns.  This exercise will require
-        students to configure their Backstage instance to have the permissions
-        needed to access their GitHub organization and will help pave the way
-        for the following exercise.
-      estMinutes: 20
-      technologies:
-        - Backstage
-        - GitHub
-    - name: Catalog Ingestion
-      description: >
-        Students will configure their Backstage instance to automatically
-        perform read operations on a given GitHub organization and ingest
-        `catalog-info.yaml` files existing in that organization in order to
-        automatically register entities.  They will need to configure GitHub as
-        a catalog and ensure that their Backstage instance combs their
-        organization for the correct file(s) at an appropriate interval.
-      estMinutes: 80
-      technologies:
-        - Backstage
-        - GitHub
-    - name: Dependency Graphs
-      description: >
-        Students will fork two interdependent repos to their organization and
-        ensure that their Backstage instance recognizes the two repos while also
-        displaying the repos' interdependence via the "Relations" section of
-        their overviews in the UI.  This requires a thorough understanding of
-        the available fields in `catalog-info.yaml` files along with a Backstage
-        app's configuration file.
-      estMinutes: 120
-      technologies:
-        - Backstage
-        - GitHub
-    - name: OpenAPI Definitions
-      description: >
-        Here, students are required to provide an OpenAPI specification which
-        their Backstage instance can ingest and associate with a definition for
-        an API having source code in a repo owned by the student's
-        organization.  Students may use a repo that already has an OpenAPI spec
-        file or they may generate the necessary spec data from an API.
-      estMinutes: 30
-      technologies:
-        - Backstage
-        - GitHub
-docs/9-platform-engineering/9.1.2-techdocs.md:
-  category: Platform Engineering
-  estReadingMinutes: 10
-  exercises:
-    - name: Enable Documentation for an Existing Entity
-      description: >
-        This exercise instructs students to add the bare minimum amount of files
-        needed for their Backstage instance to generate an MkDocs site and
-        associate it with an entity in their Software Catalog.  Extra credit is
-        offered for studying Backstage's ability to search within TechDocs
-        stored in the Catalog -- the basic setup we point students towards in
-        this exercise can lead to a search-related bug which is valuable for
-        understanding the different ways Backstage can be configured to manage
-        TechDocs.
-      estMinutes: 40
-      technologies:
-        - GitHub
-        - Backstage
-docs/9-platform-engineering/9.1.3-software-templates.md:
-  category: Platform Engineering
-  estReadingMinutes: 20
-  exercises:
-    - name: Create a Simple Template
-      description: >
-        This exercise involves writing a custom Software Template and
-        configuring Backstage to register it as an entity that can be used from
-        the UI, and then using the template to publish a new repo in a GitHub
-        organization.  This can be achieved by following two separate guides in
-        Spotify's official Backstage docs: one for writing the Software
-        Template, and the other for providing Backstage with the necessary
-        permissions to publish new GitHub repos using the Template.  Some extra
-        time is allotted for misc. debugging, since it seems that Backstage is
-        in a transitory period and there's no telling whether their guides will
-        remain accurate.
-      estMinutes: 45
-      technologies:
-        - Backstage
-        - GitHub
-    - name: Write a Custom Action
-      description: >
-        Students are to become acquainted with the Scaffold plugin and extend
-        this plugin by writing a custom action which can be used in the custom
-        template they wrote in the previous exercise.  Some special instructions
-        are provided because the only available official guides are outdated.
-      estMinutes: 60
-      technologies:
-        - Backstage
-        - GitHub
-docs/9-platform-engineering/9.1.4-plugins.md:
-  category: Platform Engineering
-  estReadingMinutes: 10
-  exercises:
-    - name: Explore the Plugin Directory
-      description: >
-        Students receive an introduction to Backstage's plugin directory by
-        adding a plugin from the directory to their Backstage instance.  They
-        are encouraged to look through the plugin's source code and gain a basic
-        understanding of how it works.
-      estMinutes: 30
-      technologies:
-        - Backstage
-        - GitHub
-    - name: Write a Custom Plugin
-      description: >
-        Students will create their own Backstage plugin that exists outside of
-        Backstage's repo so it can be easily imported into any Backstage
-        instance.
-      estMinutes: 3000
-      technologies:
-        - Backstage
-        - TypeScript
-        - GitHub
-docs/9-platform-engineering/9.2-platforms.md:
-  category: Platform Engineering
-  estReadingMinutes: 15
-  exercises:
-    - name: Create a TVP (Thinnest Viable Platform)
-      description: >
-        Students will use Terraform, Terragrunt and a library/deploy repo
-        structure to create a core EKS platform with ArgoCD and External Secrets
-        Operators
-      estMinutes: 3000
-      technologies:
-        - AWS
-        - Terraform
-        - Terragrunt
-        - Kubernetes
-        - ArgoCD
-        - ExternalSecrets
 ---
 <!-- DO NOT EDIT ABOVE THIS COMMENT. -->
 <!-- MANAGED BY ./husky.sh/front-matter-condenser.js -->

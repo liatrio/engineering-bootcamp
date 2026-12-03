@@ -59,7 +59,7 @@ builder.Services.AddHealthChecks()
     .AddDbContextCheck<AssignmentsDbContext>("postgres", tags: [HealthEndpoints.ReadyTag])
     .AddCheck<RabbitMqHealthCheck>("rabbitmq", tags: [HealthEndpoints.ReadyTag]);
 
-// Time comes from a TimeProvider so tests can control it (Chapter 3.3.3).
+// Time comes from a TimeProvider so tests can control it (Chapter 4.2.3).
 builder.Services.AddSingleton(TimeProvider.System);
 
 // Features.

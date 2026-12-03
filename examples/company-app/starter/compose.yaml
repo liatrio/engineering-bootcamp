@@ -1,5 +1,5 @@
 # The whole Company app on one machine: `docker compose up --build -d`, then
-# open http://localhost:8080. Chapter 4 explains how this file works; for now,
+# open http://localhost:8080. Chapter 5 explains how this file works; for now,
 # it's how you run the app.
 
 x-otel: &otel
@@ -105,7 +105,7 @@ services:
       - ./infra/k6:/scripts:ro
     depends_on: [frontend-proxy]
 
-  # Stretch goal in 3.4.6: docker compose --profile broker up -d pact-broker
+  # Stretch goal in 4.3.6: docker compose --profile broker up -d pact-broker
   pact-broker:
     image: pactfoundation/pact-broker:2.124.0-pactbroker2.112.0
     profiles: [broker]

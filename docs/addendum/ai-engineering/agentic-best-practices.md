@@ -96,7 +96,7 @@ Practice small batch delivery by committing this spec with detailed metadata:
 docs: add specification for [feature-name]
 
 - Generated: 2025-01-09
-- Model: Claude Sonnet 4.5 / GPT-4
+- Model: Claude Sonnet 5.5 / GPT-4
 - Temperature: 0.7
 - Prompt: Iterative clarifying questions workflow
 - Notes: Focused on DevOps automation requirements, emphasized security considerations
@@ -185,7 +185,7 @@ Save this as a tasks file (e.g., `[NN]-tasks-[feature-name].md`). Commit with ap
 docs: add task breakdown for [feature-name]
 
 - Generated: 2025-01-09
-- Model: Claude Sonnet 4.5
+- Model: Claude Sonnet 5.5
 - Based on: [NN]-spec-[feature-name].md
 - Notes: Organized into 6 parent tasks with proof artifacts
 ```

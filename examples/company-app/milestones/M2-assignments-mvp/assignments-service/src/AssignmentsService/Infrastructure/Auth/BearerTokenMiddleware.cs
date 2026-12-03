@@ -9,14 +9,14 @@ namespace AssignmentsService.Infrastructure.Auth;
 /// <summary>
 /// A shared-secret check for /api/*: when AUTH_TOKEN is set, requests need
 /// "Authorization: Bearer {AUTH_TOKEN}" or get a 401. When it is unset (all
-/// of Chapter 3), the middleware lets everything through. Copied from
+/// of Chapter 4), the middleware lets everything through. Copied from
 /// employees-service.
 /// </summary>
 /// <remarks>
 /// Only /api/* is protected. Health probes and OpenAPI stay open because
 /// the platform and tools call them without credentials. A real system would use
 /// ASP.NET Core authentication with JWTs; a static token is enough to show
-/// where auth sits in the pipeline (Chapter 7.3 switches it on).
+/// where auth sits in the pipeline (Chapter 8.3 switches it on).
 /// </remarks>
 public sealed class BearerTokenMiddleware(RequestDelegate next, IOptions<ServiceOptions> options)
 {

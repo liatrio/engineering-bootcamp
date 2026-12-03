@@ -17,7 +17,7 @@ namespace EmployeesService.Tests;
 /// <remarks>
 /// Each instance has its own store, seeded fresh. The store used to be one
 /// static instance shared by every test, so one test's DELETE could break
-/// another test depending on which ran first (Chapter 3.4.4).
+/// another test depending on which ran first (Chapter 4.3.4).
 /// </remarks>
 public sealed class ComponentTestApp : WebApplicationFactory<Program>
 {

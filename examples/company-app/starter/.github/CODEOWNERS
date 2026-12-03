@@ -1,7 +1,7 @@
 # Who owns each service. GitHub asks a service's owners to review every pull
 # request that changes it, and your ruleset can require one of them to approve.
 #
-# To set it up (Chapter 3.2):
+# To set it up (Chapter 4.1):
 #   1. Replace each <placeholder> with a teammate's GitHub username,
 #      including the @, for example @octocat.
 #   2. Remove the "# " at the start of each rule below.

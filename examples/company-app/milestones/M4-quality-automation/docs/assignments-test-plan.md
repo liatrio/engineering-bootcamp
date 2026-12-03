@@ -1,6 +1,6 @@
 # Assignments test plan
 
-**Status:** written in 3.4, kept current with the code. **Owner:** the team.
+**Status:** written in 4.3, kept current with the code. **Owner:** the team.
 
 What we test in `assignments-service`, at which level, and why there. The
 levels follow the test pyramid: many fast tests for rules, fewer slow ones for

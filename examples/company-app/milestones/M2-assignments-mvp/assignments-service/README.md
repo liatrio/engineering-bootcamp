@@ -32,7 +32,7 @@ dotnet run --project src/AssignmentsService      # Properties/launchSettings.jso
 | `PROJECTS_URL` | projects-service base URL | required |
 | `AUTH_TOKEN` | When set, `/api/*` needs `Authorization: Bearer <token>`, and calls to the other services send it | unset |
 
-Compose also sets `SEED_DATA=false` (there is no seed data) and `FLAGD_HOST`, used from Chapter 3.6.
+Compose also sets `SEED_DATA=false` (there is no seed data) and `FLAGD_HOST`, used from Chapter 4.5.
 
 ## Behaviour
 
@@ -67,4 +67,4 @@ assignments-service/
 
 ## Not yet
 
-No tests (Chapter 3.4) and no OpenTelemetry (Chapter 3.5).
+No tests (Chapter 4.3) and no OpenTelemetry (Chapter 4.4).

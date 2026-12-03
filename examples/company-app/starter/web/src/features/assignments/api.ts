@@ -11,7 +11,7 @@ export const deleteAssignment = (id: string) =>
 export const assignmentKeys = { all: ['assignments'] as const };
 
 /**
- * The starter has no assignments-service: learners build it in Chapter 3.3. Until then the
+ * The starter has no assignments-service: learners build it in Chapter 4.2. Until then the
  * proxy answers 502 (or the request fails outright). A 503 *with* Problem Details means the
  * service is running but one of its dependencies is down, so that is shown as a normal error.
  */

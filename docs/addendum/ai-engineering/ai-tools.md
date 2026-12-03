@@ -21,7 +21,7 @@ It's important to note that AI tools are not capable of thinking, and are only t
 The landscape of AI tools is constantly evolving. Here are some key distinctions and categories you might encounter:
 
 1. **'Vanilla' LLMs vs. Tool-Augmented Models:**
-   - **Vanilla LLMs:** These are the base language models without additional capabilities beyond text generation. Examples include earlier versions of ChatGPT (3.5), locally-run models via Ollama (like Llama 2/3), or basic API access to foundation models. They're limited to knowledge from their training data and cannot access external information or perform actions.
+   - **Vanilla LLMs:** These are the base language models without additional capabilities beyond text generation. Examples include earlier versions of ChatGPT (4.4), locally-run models via Ollama (like Llama 2/3), or basic API access to foundation models. They're limited to knowledge from their training data and cannot access external information or perform actions.
    - **Tool-Augmented Models:** Modern systems that extend base LLMs with additional capabilities like web search, code execution, or API access. Most consumer-facing AI tools today fall into this category, including current versions of ChatGPT, Claude, Gemini, Grok, and Perplexity AI.
 
 2. **Code-Specific Assistants:**

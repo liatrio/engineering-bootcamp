@@ -26,7 +26,7 @@ it elsewhere with `API_PROXY_TARGET` (see `.env.example`). If nothing answers th
 dev proxy returns 502, the same as the real proxy.
 
 The **Assignments** page says _"The Assignments service isn't running yet"_ until you
-build `assignments-service` in Chapter 3.3. It needs no changes once the service is up.
+build `assignments-service` in Chapter 4.2. It needs no changes once the service is up.
 
 ## Checks
 

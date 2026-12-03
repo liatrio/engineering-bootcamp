@@ -87,7 +87,7 @@ builder.Services.AddOpenFeature(features => features
 // on shutdown, which shows up in tests that start and stop the app quickly.
 builder.Services.Configure<FeatureLifecycleStateOptions>(o => o.StopState = FeatureStopState.Stopping);
 
-// Time comes from a TimeProvider so tests can control it (Chapter 3.3.3).
+// Time comes from a TimeProvider so tests can control it (Chapter 4.2.3).
 builder.Services.AddSingleton(TimeProvider.System);
 
 // Features.
