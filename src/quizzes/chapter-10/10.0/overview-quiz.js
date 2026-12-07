@@ -30,10 +30,10 @@ shuffleQuestions: true
 
 1. [x] Reducing cognitive load and complexity sprawl
 	> Correct. Platform Engineering addresses the complexity that comes from each team solving the same problems differently.
-1. [ ] Eliminating the need for cloud infrastructure
-	> Incorrect. Platform Engineering still relies on cloud infrastructure.
-1. [ ] Replacing continuous integration systems
-	> Incorrect. Platform Engineering typically provides standardized CI/CD, not replaces it.
+1. [ ] Controlling cloud costs by giving teams visibility into their spending and enforcing limits on provisioned resources
+	> Incorrect. Cost controls can be built into a platform, but they are a benefit, not the core problem.
+1. [ ] Improving production reliability by standardizing how services are monitored, deployed, and recovered after incidents
+	> Incorrect. Reliability can improve as a side effect, but the primary problem is developer overload and inconsistency.
 1. [ ] Removing the need for application testing through platform-level quality checks
 	> Incorrect. Testing is still essential regardless of platform engineering.
 
@@ -52,12 +52,12 @@ shuffleQuestions: true
 
 1. [x]  Platform team provides the tools, application teams use and extend them
 	> Correct. Platform teams ensure well-configured tools while application teams use them and evolve them as needed.
-1. [ ] Platform team does all the operational work while application teams only write code
-	> Incorrect. Application teams still own their CI/CD, infrastructure usage, and application evolution.
-1. [ ] They are completely separate with no interaction
-	> Incorrect. Platform teams build for application teams and should collaborate closely.
-1. [ ] Application teams report to the platform team
-	> Incorrect. They are peer teams with different responsibilities.
+1. [ ] Application teams submit requests, and the platform team fulfills them as a shared service desk
+	> Incorrect. Developers self-serve through the platform rather than waiting on a team to fulfill requests.
+1. [ ] Platform team runs application teams' services in production so developers can focus only on writing code
+	> Incorrect: Application teams still own their services and operate them, using the platform to make that easier.
+1. [ ] Platform team owns the tools end to end, and application teams consume them as provided without modifying them
+	> Incorrect. Application teams can extend and contribute to the platform, and aren't limited to consuming it as-is.
 
 `;
 
