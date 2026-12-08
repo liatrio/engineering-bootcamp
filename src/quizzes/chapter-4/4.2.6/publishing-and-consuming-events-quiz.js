@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The channel belongs to the consumer and lives as long as it does, whatever the scopes.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

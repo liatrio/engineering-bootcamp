@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Snapshot tests catch changes in output, not weaknesses in other tests.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

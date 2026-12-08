@@ -49,4 +49,4 @@ shuffleAnswers: true
   > Turning a flag off takes seconds, with no redeploy.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

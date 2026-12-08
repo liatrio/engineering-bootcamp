@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Templates fill in the description. Code owners or settings assign reviewers.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

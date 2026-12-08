@@ -82,4 +82,4 @@ shuffleAnswers: true
   > It doesn't need to. The decision travels in the \`traceparent\` header.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

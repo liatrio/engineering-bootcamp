@@ -49,4 +49,4 @@ shuffleAnswers: true
   > Business logic belongs in faster unit and component tests. That would make the suite slower.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

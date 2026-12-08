@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The Company app maps OpenAPI in every environment. The committed copy is for people and tools that don't run the service.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

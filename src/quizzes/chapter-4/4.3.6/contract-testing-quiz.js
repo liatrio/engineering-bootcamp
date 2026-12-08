@@ -60,4 +60,4 @@ shuffleAnswers: true
   > That would stop the provider from changing fields no consumer reads.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

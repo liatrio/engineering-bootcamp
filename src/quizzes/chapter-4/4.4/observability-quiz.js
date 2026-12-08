@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Also a possible cause, not a symptom users feel.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

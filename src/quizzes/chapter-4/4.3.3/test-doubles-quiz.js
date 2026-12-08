@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The services store UTC. A fake clock removes the machine's clock from the test.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

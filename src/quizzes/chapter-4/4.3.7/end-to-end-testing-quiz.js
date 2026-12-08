@@ -49,4 +49,4 @@ shuffleAnswers: true
   > End-to-end tests are the slowest kind, not the fastest.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

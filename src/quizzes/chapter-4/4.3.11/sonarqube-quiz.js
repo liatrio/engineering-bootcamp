@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Reading a secret into a step's \`env\` is the recommended way to use it.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

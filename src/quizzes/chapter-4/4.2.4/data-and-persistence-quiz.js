@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The database doesn't dictate the pattern. EF Core works well without Active Record.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

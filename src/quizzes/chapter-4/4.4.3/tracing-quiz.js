@@ -49,4 +49,4 @@ shuffleAnswers: true
   > Each span records its *parent's* ID. Children aren't listed on the parent.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

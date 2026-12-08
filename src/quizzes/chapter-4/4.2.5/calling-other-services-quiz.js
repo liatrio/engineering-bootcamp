@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Static fields compile fine in any class. The issue only shows at runtime, when addresses change.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

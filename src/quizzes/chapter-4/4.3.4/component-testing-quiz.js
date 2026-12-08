@@ -49,4 +49,4 @@ shuffleAnswers: true
   > Size alone doesn't make one test's result depend on another.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };
