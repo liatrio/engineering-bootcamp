@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The broker is a seam. Tests swap in a fake publisher through IEventPublisher.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

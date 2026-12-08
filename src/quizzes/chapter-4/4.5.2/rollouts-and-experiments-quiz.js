@@ -60,4 +60,4 @@ shuffleAnswers: true
   > A \`null\` result is the normal way to fall back to the default variant.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

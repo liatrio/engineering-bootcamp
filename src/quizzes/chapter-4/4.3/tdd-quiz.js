@@ -60,4 +60,4 @@ shuffleAnswers: true
   > That tests someone else's implementation details, and doesn't decide your design.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

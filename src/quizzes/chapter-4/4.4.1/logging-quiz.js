@@ -62,4 +62,4 @@ shuffleAnswers: true
   > A total that only goes up is a counter. Gauges are for values that go up and down.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

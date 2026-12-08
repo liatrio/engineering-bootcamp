@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Prometheus replaces the dots with underscores.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

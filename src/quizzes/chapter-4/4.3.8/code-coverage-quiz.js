@@ -60,4 +60,4 @@ shuffleAnswers: true
   > A compile error stops the build before any test runs, so nothing would have passed.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

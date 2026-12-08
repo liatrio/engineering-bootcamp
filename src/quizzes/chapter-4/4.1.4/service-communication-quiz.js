@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The proxy routes by path prefix in \`nginx.conf\`. It never reads OpenAPI documents.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The app has one web UI and one proxy in front of every service.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

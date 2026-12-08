@@ -49,4 +49,4 @@ shuffleAnswers: true
   > Generated code needs the same review as any other code, and arguably more.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

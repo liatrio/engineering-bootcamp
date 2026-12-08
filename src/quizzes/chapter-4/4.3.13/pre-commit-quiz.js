@@ -60,4 +60,4 @@ shuffleAnswers: true
   > They're small. They're excluded because a tool regenerates them.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

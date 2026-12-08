@@ -60,4 +60,4 @@ shuffleAnswers: true
   > With warnings as errors in CI, an ignored warning still fails the build.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Its default may not match your codebase, so every feature risks looking different.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

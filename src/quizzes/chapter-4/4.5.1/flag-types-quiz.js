@@ -60,4 +60,4 @@ shuffleAnswers: true
   > Remove the code first. Otherwise the running code falls back to its default the moment the flag disappears.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };

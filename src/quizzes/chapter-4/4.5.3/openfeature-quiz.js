@@ -60,4 +60,4 @@ shuffleAnswers: true
   > The problem is shared global state, not stale caching.
 `;
 
-export { rawQuizdown }
+export { rawQuizdown };
