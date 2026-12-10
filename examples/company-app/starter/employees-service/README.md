@@ -67,14 +67,14 @@ Errors are RFC 9457 Problem Details (`application/problem+json`). Each change pu
 
 ```sh
 # Unit and component tests (no Docker needed inside)
-docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:10.0.404 \
+docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:10.0.405 \
   dotnet test --filter-not-trait "Category=Integration"
 
 # Everything, including the integration tests, which start PostgreSQL with Testcontainers
 docker run --rm -v "$PWD":/src -w /src \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \
-  mcr.microsoft.com/dotnet/sdk:10.0.404 dotnet test
+  mcr.microsoft.com/dotnet/sdk:10.0.405 dotnet test
 ```
 
 The second command lets Testcontainers inside the SDK container start a sibling PostgreSQL container through your Docker socket. `TESTCONTAINERS_HOST_OVERRIDE` tells it to reach that container through the host, which works on Docker Desktop for macOS and Windows. On Linux, add `--add-host=host.docker.internal:host-gateway`. With the .NET SDK installed locally, plain `dotnet test` works and needs neither setting.
@@ -134,8 +134,8 @@ Edit the entity or its configuration, then add a migration. `dotnet restore` com
 ```sh
 docker run --rm -v "$PWD":/src -w /src/src/EmployeesService \
   -e ConnectionStrings__Default="Host=localhost" -e RABBITMQ_URL="amqp://localhost/" \
-  mcr.microsoft.com/dotnet/sdk:10.0.404 bash -c \
-  'dotnet restore && dotnet tool install --tool-path /tmp/tools dotnet-ef --version 10.0.15 && /tmp/tools/dotnet-ef migrations add <Name>'
+  mcr.microsoft.com/dotnet/sdk:10.0.405 bash -c \
+  'dotnet restore && dotnet tool install --tool-path /tmp/tools dotnet-ef --version 10.0.16 && /tmp/tools/dotnet-ef migrations add <Name>'
 ```
 
 ### Refreshing openapi.yaml
@@ -146,15 +146,15 @@ After changing the API, run the service and save the live document: `curl -s loc
 
 | Component | Version |
 | --- | --- |
-| .NET SDK / ASP.NET Core runtime images | `sdk:10.0.404` / `aspnet:10.0.15` |
-| Microsoft.AspNetCore.OpenApi | 10.0.15 |
-| Microsoft.EntityFrameworkCore (+ .Design) | 10.0.15 |
-| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.15 |
+| .NET SDK / ASP.NET Core runtime images | `sdk:10.0.405` / `aspnet:10.0.16` |
+| Microsoft.AspNetCore.OpenApi | 10.0.16 |
+| Microsoft.EntityFrameworkCore (+ .Design) | 10.0.16 |
+| Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore | 10.0.16 |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10.0.3 |
 | Npgsql.OpenTelemetry | 10.0.3 |
 | RabbitMQ.Client | 7.2.2 |
 | OpenTelemetry.Extensions.Hosting, .Exporter.OpenTelemetryProtocol | 1.21.0 |
 | OpenTelemetry.Instrumentation.AspNetCore, .Http, .Runtime | 1.21.0 |
 | xunit.v3 | 4.0.3 |
-| Microsoft.AspNetCore.Mvc.Testing | 10.0.15 |
+| Microsoft.AspNetCore.Mvc.Testing | 10.0.16 |
 | Testcontainers.PostgreSql | 4.16.0 |

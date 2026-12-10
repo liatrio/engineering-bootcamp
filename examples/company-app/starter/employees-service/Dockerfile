@@ -1,5 +1,5 @@
 # Build stage: the full SDK, used only to compile. None of it ships.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 WORKDIR /src
 
 # Restore first, from the project file alone, so Docker can cache the
@@ -13,7 +13,7 @@ RUN dotnet publish src/EmployeesService/EmployeesService.csproj \
     --configuration Release --no-restore --output /app
 
 # Runtime stage: just the ASP.NET Core runtime and the published app.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16
 WORKDIR /app
 COPY --from=build /app ./
 

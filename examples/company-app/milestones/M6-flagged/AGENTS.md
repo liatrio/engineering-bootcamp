@@ -89,7 +89,7 @@ The .NET column applies to `employees-service` and `assignments-service`.
 | Rebuild one service | `docker compose up --build -d assignments-service` |
 | Logs | `docker compose logs -f assignments-service` |
 | Build a .NET service | `dotnet build` in its folder (or the `mcr.microsoft.com/dotnet/sdk:10.0` image) |
-| Add an EF Core migration | Once: `dotnet tool install --global dotnet-ef --version 10.0.15`. Then in `src/<Project>/`: `dotnet restore && dotnet ef migrations add <Name>` |
+| Add an EF Core migration | Once: `dotnet tool install --global dotnet-ef --version 10.0.16`. Then in `src/<Project>/`: `dotnet restore && dotnet ef migrations add <Name>` |
 | Test a .NET service | `dotnet test` in its folder; add `--filter-not-trait "Category=Integration"` to skip the Docker-based tests |
 | Test projects-service | `uv run pytest` in `projects-service/` |
 | Test the web app | `npm test` in `web/`; end to end: `docker compose up -d`, then `npm run test:e2e` |

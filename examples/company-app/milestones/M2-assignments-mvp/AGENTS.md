@@ -67,7 +67,7 @@ The .NET column applies to `employees-service` and `assignments-service`.
 | Rebuild one service | `docker compose up --build -d assignments-service` |
 | Logs | `docker compose logs -f assignments-service` |
 | Build a .NET service | `dotnet build` in its folder (or the `mcr.microsoft.com/dotnet/sdk:10.0` image) |
-| Add an EF Core migration | Once: `dotnet tool install --global dotnet-ef --version 10.0.15`. Then in `src/<Project>/`: `dotnet restore && dotnet ef migrations add <Name>` |
+| Add an EF Core migration | Once: `dotnet tool install --global dotnet-ef --version 10.0.16`. Then in `src/<Project>/`: `dotnet restore && dotnet ef migrations add <Name>` |
 | Refresh `openapi.yaml` | `curl -s localhost:5103/openapi/v1.yaml > assignments-service/openapi.yaml` |
 
 ## Feature folder template
