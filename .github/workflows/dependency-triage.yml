@@ -1,0 +1,143 @@
+name: Dependency Triage
+on:
+  # Token note: renovate branches live in this repo, so pull_request runs get
+  # the permissions declared below (only fork PRs are forced read-only, and
+  # renovate[bot] has no Dependabot-style restrictions). If Renovate ever
+  # opens PRs from a fork, `issues: write` would be downgraded and the
+  # issue step would fail.
+  pull_request:
+    types: [opened, labeled]
+  # Runs from the default branch's copy of this file, with a write-capable token.
+  workflow_run:
+    workflows:
+      - Playwright Test
+      - markdown-linter
+      - Test Front Matter
+      - Verify Actions Lockfile
+      - Dependency Review
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  investigate:
+    name: Open investigation issue
+    runs-on: ubuntu-latest
+    # Renovate adds several labels at once and GitHub sends one `labeled` event
+    # per label, so only the needs-investigation label (or PR creation) starts
+    # a run. The concurrency group serializes any remaining overlap per PR; the
+    # queued run then sees the issue the first one created.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      (github.event.action == 'opened' ||
+        github.event.label.name == 'needs-investigation') &&
+      contains(github.event.pull_request.labels.*.name, 'needs-investigation')
+    concurrency:
+      group: dependency-triage-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - name: Open issue unless one is already open
+        run: |
+          set -euo pipefail
+          marker="<!-- dependency-triage: PR-${PR_NUMBER} -->"
+
+          # List rather than search: search indexes new issues slowly.
+          existing=$(gh issue list --state open --label dependencies \
+            --limit 200 --json number,body \
+            | jq --arg marker "${marker}" \
+              '[.[] | select(.body | contains($marker))] | length')
+          if [ "${existing}" -gt 0 ]; then
+            echo "Open issue already exists for PR #${PR_NUMBER}; skipping."
+            exit 0
+          fi
+
+          gh label create dependencies --color 0366d6 \
+            --description "Dependency updates" 2>/dev/null || true
+
+          body=$(printf '%s\n' \
+            "${marker}" \
+            "" \
+            "Pull request: ${PR_URL}" \
+            "" \
+            "- [ ] Read release notes and check for breaking changes" \
+            "- [ ] Run \`npm start\` and click through the affected pages" \
+            "- [ ] Check the Playwright Test result on the PR")
+
+          gh issue create \
+            --title "Investigate dependency update: ${PR_TITLE}" \
+            --label dependencies \
+            --body "${body}"
+
+  failed-checks:
+    name: Open failed-checks issue
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      startsWith(github.event.workflow_run.head_branch, 'renovate/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    # Shares the PR marker with the investigate job so a PR gets one issue.
+    # Serialized per PR (or per branch when no PR is attached) without cancelling,
+    # so a second failing workflow sees the first one's issue.
+    concurrency:
+      group: dependency-triage-pr-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
+    permissions:
+      issues: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      RUN_NAME: ${{ github.event.workflow_run.name }}
+    steps:
+      - name: Open issue unless one is already open
+        run: |
+          set -euo pipefail
+          if [ -z "${PR_NUMBER}" ]; then
+            PR_NUMBER=$(gh pr list --head "${HEAD_BRANCH}" --state open \
+              --json number --jq '.[0].number // empty')
+          fi
+          if [ -n "${PR_NUMBER}" ]; then
+            id="PR-${PR_NUMBER}"
+          else
+            id="branch-$(printf '%s' "${HEAD_BRANCH}" | tr -c 'A-Za-z0-9\n' '-')"
+          fi
+          marker="<!-- dependency-triage: ${id} -->"
+
+          # List rather than search: search indexes new issues slowly.
+          existing=$(gh issue list --state open --label dependencies \
+            --limit 200 --json number,body \
+            | jq -r --arg marker "${marker}" \
+              '[.[] | select(.body | contains($marker))][0].number // empty')
+          if [ -n "${existing}" ]; then
+            gh issue comment "${existing}" \
+              --body "Workflow \"${RUN_NAME}\" failed on \`${HEAD_BRANCH}\`: ${RUN_URL}"
+            exit 0
+          fi
+
+          gh label create dependencies --color 0366d6 \
+            --description "Dependency updates" 2>/dev/null || true
+
+          body=$(printf '%s\n' \
+            "${marker}" \
+            "" \
+            "Workflow \"${RUN_NAME}\" failed on \`${HEAD_BRANCH}\`." \
+            "" \
+            "Run: ${RUN_URL}")
+
+          gh issue create \
+            --title "Dependency update failed checks: ${HEAD_BRANCH}" \
+            --label dependencies \
+            --body "${body}"
