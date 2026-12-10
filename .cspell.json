@@ -188,7 +188,8 @@
     "Dtos",
     "readyz",
     "Unmarshal",
-    "PGSQL"
+    "PGSQL",
+    "selectinload"
   ],
   "dictionaries": [
     "aws",
