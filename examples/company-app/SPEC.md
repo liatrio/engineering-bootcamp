@@ -117,7 +117,7 @@ Seed data uses fixed IDs, so tests, Pact provider states, and E2E tests can rely
 | `22222222-2222-4222-8222-222222222222` | Grace Hopper | grace@example.com | Engineering Manager | Engineering |
 | `33333333-3333-4333-8333-333333333333` | Alan Turing | alan@example.com | Data Scientist | Research |
 
-Code layout follows app-dev-forge: vertical slices under `Features/Employees/` (entity, configuration, DTOs, service, controller), with shared foundation code under `Infrastructure/`.
+Code layout: vertical slices under `Features/Employees/` (entity, configuration, DTOs, service, controller), with shared foundation code under `Infrastructure/`.
 
 ### Projects (`projects-service`)
 
