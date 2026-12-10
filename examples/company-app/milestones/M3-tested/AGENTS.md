@@ -13,7 +13,7 @@ this file in the same pull request.
 | Path | What it is | Stack |
 | --- | --- | --- |
 | `employees-service/` | Employees API, `/api/employees`, port 5101 | .NET 10, ASP.NET Core controllers, EF Core, PostgreSQL |
-| `projects-service/` | Projects API, `/api/projects`, port 5102 | Python 4.12, FastAPI, SQLAlchemy 2, PostgreSQL |
+| `projects-service/` | Projects API, `/api/projects`, port 5102 | Python 3.13, FastAPI, SQLAlchemy 2, PostgreSQL |
 | `assignments-service/` | Assignments API, `/api/assignments`, port 5103 (**ours**) | .NET 10, same patterns as employees-service |
 | `notifications-service/` | Reads every event, serves `/api/notifications`, port 5104 | Go, `net/http`, RabbitMQ |
 | `web/` | The UI | React + TypeScript (Vite), TanStack Query |
