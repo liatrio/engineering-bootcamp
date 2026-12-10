@@ -78,7 +78,7 @@ Without the .NET SDK, run them in the SDK image (the socket mount and host overr
 
 ```sh
 docker run --rm -v "$PWD":/src -w /src -v /var/run/docker.sock:/var/run/docker.sock \
-  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal mcr.microsoft.com/dotnet/sdk:10.0.404 dotnet test
+  -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal mcr.microsoft.com/dotnet/sdk:10.0.405 dotnet test
 ```
 
 What each kind of test covers, and why, is in [`../docs/assignments-test-plan.md`](../docs/assignments-test-plan.md). The Pact consumer tests write `pacts/assignments-service-employees-service.json` and `pacts/assignments-service-projects-service.json`. Commit them: employees-service and projects-service verify them in their own test suites.
