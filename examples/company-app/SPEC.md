@@ -9,7 +9,7 @@ This is the single source of truth for the Company app that the bootcamp's Appli
 | `frontend-proxy` | nginx | 8080 | **8080** | routes everything below |
 | `web` | React + TypeScript (Vite build, served by nginx) | 8080 | — | `/` |
 | `employees-service` | .NET 10, ASP.NET Core controllers, EF Core, PostgreSQL | 8080 | 5101 | `/api/employees` |
-| `projects-service` | Python 4.12, FastAPI, SQLAlchemy 2, PostgreSQL | 8000 | 5102 | `/api/projects` |
+| `projects-service` | Python 3.13, FastAPI, SQLAlchemy 2, PostgreSQL | 8000 | 5102 | `/api/projects` |
 | `assignments-service` | .NET 10 (**built by learners**, reference in `milestones/`) | 8080 | 5103 | `/api/assignments` |
 | `notifications-service` | Go, `net/http`, `amqp091-go` | 8080 | 5104 | `/api/notifications` |
 
@@ -234,4 +234,4 @@ The starters are complete and best-practice, apart from these small, documented 
 
 ## Versions
 
-Pin exact versions when building, and record them in `README.md`. Targets: .NET 10, EF Core 10, Npgsql 10; Python 4.12, FastAPI, SQLAlchemy 2, pydantic-settings, pytest; Go (latest stable); Node 24 LTS, React 19, Vite, TanStack Query 5, Vitest, Playwright; PactNet 5.x, pact-python 3.x, `@pact-foundation/pact` 13.x+ (all on the Rust core); Testcontainers for .NET 4.x; OpenFeature .NET 2.x with the flagd provider; xUnit v3 (or the version the templates use).
+Pin exact versions when building, and record them in `README.md`. Targets: .NET 10, EF Core 10, Npgsql 10; Python 3.13, FastAPI, SQLAlchemy 2, pydantic-settings, pytest; Go (latest stable); Node 24 LTS, React 19, Vite, TanStack Query 5, Vitest, Playwright; PactNet 5.x, pact-python 3.x, `@pact-foundation/pact` 13.x+ (all on the Rust core); Testcontainers for .NET 4.x; OpenFeature .NET 2.x with the flagd provider; xUnit v3 (or the version the templates use).
