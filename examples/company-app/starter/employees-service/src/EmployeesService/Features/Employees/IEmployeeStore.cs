@@ -4,8 +4,8 @@ namespace EmployeesService.Features.Employees;
 /// Persistence for employees: the only thing EmployeeService knows about storage.
 /// </summary>
 /// <remarks>
-/// app-dev-forge usually has services query the DbContext directly, and that is
-/// the right default. This service adds one small seam because the bootcamp's
+/// Services usually query the DbContext directly, and that is the right
+/// default. This service adds one small seam because the bootcamp's
 /// component tests (Chapter 4.3.4) run the whole HTTP stack against an
 /// in-memory fake instead of PostgreSQL. A fake behind an interface we own is
 /// more honest than EF Core's in-memory provider, which silently ignores

@@ -89,7 +89,7 @@ The tests use xUnit v3 on Microsoft.Testing.Platform (opted in by `global.json`)
 
 ## A tour of the code
 
-The layout follows app-dev-forge: one folder per feature (a *vertical slice*), and shared foundation code under `Infrastructure/`.
+The layout uses one folder per feature (a *vertical slice*), and shared foundation code under `Infrastructure/`.
 
 ```text
 employees-service/
