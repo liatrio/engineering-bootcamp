@@ -41,6 +41,8 @@ node .agents/skills/move-content/scripts/move.ts <old> <new>
 
 It does, in one pass: `git mv` of folders, files and nested `<old>.X.Y-*` pages; the front-matter key of each moved section (its own path, updated by a line-level text replace so the YAML is not reformatted); `src/quizzes/chapter-N/N.X.Y` folders and the `quizdown` embed ids; renumbering of neighbors; links between pages; and `docs/_sidebar.md` entries, labels, chapter headings and order. Page links follow the repo convention, written from `docs/` (`3-demo/3.1-first.md`); the script rewrites links to moved pages, keeps Docsify attributes such as `":ignore"` and `":class=x"`, and rewrites a page-relative link in a moved page to the docs-root form. It does not commit.
 
+Prose references stay yours: a plain-text "see 3.4" or "Chapter 5" outside a link. Edit each one by hand, reading its sentence, because versions look exactly like section numbers (`Python 3.13`, `PactNet 5.0.1`, `IPv4`, `404.html`, a step `4.`). A search-and-replace over numbers once rewrote all of those. Where a sentence can carry a link instead, make it a link: the scripts and `npm run lint:links` keep links current.
+
 ### Exercise
 
 An exercise is not a path. To move one between sections:
@@ -61,8 +63,9 @@ Drop `--dry-run` after confirmation. This moves only the `exercises` entry in th
 Run in this order:
 
 1. `node .agents/skills/move-content/scripts/check-refs.ts --old <old-folder-or-path>` (repeat `--old` for each old path or `chapter-<old>/`). It checks that every quiz embed id resolves under `src/quizzes/`, that each sidebar-linked section's front-matter key equals its own path, that nothing in the repo still mentions the old path (`file:line`, matched on path boundaries; `docs/README.md` is skipped because `npm run refresh-front-matter` regenerates it, so never hand-edit it). Fix every hit by hand. It exits 1 on any failure. Then run `npm run lint:links`, which checks that page links (written from the `docs/` root) and page-relative images resolve.
-2. `npm run refresh-front-matter`. It exits 1 by design when it rewrites `docs/README.md`: inspect the diff, then run it again until it exits 0. Never hand-edit `docs/README.md`.
-3. `npm run compare-front-matter` (checks sidebar targets exist and the master record is in sync).
-4. `npm run lint`.
+2. `node .agents/skills/move-content/scripts/check-refs.ts --numbers`, before committing. It lists every number the uncommitted changes altered outside a link, path, quiz id, front-matter key, heading or the sidebar, as `file:line: old became new`. Each listed number must be a prose reference you edited on purpose; restore anything else to its old value. Show the list to the user. It exits 1 whenever the list is non-empty, so expect that after editing prose references.
+3. `npm run refresh-front-matter`. It exits 1 by design when it rewrites `docs/README.md`: inspect the diff, then run it again until it exits 0. Never hand-edit `docs/README.md`.
+4. `npm run compare-front-matter` (checks sidebar targets exist and the master record is in sync).
+5. `npm run lint`.
 
 Pre-existing mismatches that check-refs reports in files you did not touch are not part of this move; tell the user rather than fixing them.
