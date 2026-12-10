@@ -60,7 +60,7 @@ func NewHandler(notifications Lister, ready func() bool, authToken string) http.
 }
 
 // requireToken enforces "Authorization: Bearer <token>" when token is set.
-// An empty token means auth is off (the Chapter 4 default).
+// An empty token means auth is off (the default).
 func requireToken(token string, next http.HandlerFunc) http.HandlerFunc {
 	if token == "" {
 		return next

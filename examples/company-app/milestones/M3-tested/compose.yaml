@@ -1,6 +1,5 @@
 # The whole Company app on one machine: `docker compose up --build -d`, then
-# open http://localhost:8080. Chapter 5 explains how this file works; for now,
-# it's how you run the app.
+# open http://localhost:8080.
 
 x-otel: &otel
   OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-lgtm:4318

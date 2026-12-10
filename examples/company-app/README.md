@@ -1,10 +1,10 @@
 # Company App (bootcamp reference code)
 
-The Company app is the application apprentices build on throughout [Chapter 3: Application Development](https://liatrio.github.io/engineering-bootcamp/#/4-application-development/4.0-overview) and later chapters.
+The Company app is the application apprentices build on in the bootcamp's [Application Development](https://liatrio.github.io/engineering-bootcamp/#/4-application-development/4.0-overview) chapter.
 
 | Path | What it is |
 | --- | --- |
-| [`starter/`](starter/) | The complete starter app. Teams copy this into their own repository at the start of Chapter 4.1. |
+| [`starter/`](starter/) | The complete starter app. Teams copy this into their own repository at the start of Application Architecture. |
 | [`milestones/`](milestones/) | Reference code for the end of each section, applied on top of the starter. |
 | [`SPEC.md`](SPEC.md) | The contract every service follows: APIs, events, ports, configuration, seed data, and the deliberate gaps that the exercises close. |
 | [`MILESTONES.md`](MILESTONES.md) | What each milestone contains and how milestones are built. |
