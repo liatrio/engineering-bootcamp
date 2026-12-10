@@ -1,6 +1,6 @@
 # Company App Specification
 
-This is the single source of truth for the Company app that Chapter 4 of the bootcamp is built around. Every service, test, compose file, and doc page follows it. If code and this file disagree, fix one of them in the same change.
+This is the single source of truth for the Company app that the bootcamp's Application Development chapter is built around. Every service, test, compose file, and doc page follows it. If code and this file disagree, fix one of them in the same change.
 
 ## Services
 
@@ -52,7 +52,7 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
   | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` | — |
   | `SEED_DATA` | Insert seed rows on startup when the table is empty | `true` |
   | `ENABLE_PROVIDER_STATES` | Expose the Pact provider-state endpoint | `false` |
-  | `AUTH_TOKEN` | When set, every `/api/*` request needs `Authorization: Bearer <token>`. Unset means no auth. Off in Chapter 4; Chapter 8.3 switches it on. | unset |
+  | `AUTH_TOKEN` | When set, every `/api/*` request needs `Authorization: Bearer <token>`. Unset means no auth. | unset |
 
 - **Health:**
   - `GET /healthz`: liveness. 200 `{"status":"ok"}` if the process is up. Checks nothing else.
@@ -78,7 +78,7 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
   - `PUT` replaces every writable field and returns 200 with the body.
   - `DELETE` returns 204. Deleting an unknown ID returns 404.
 
-  These match what a Terraform provider needs (Chapter 8.3): create, read by ID (`terraform import`), update, and delete.
+  These match what a Terraform provider needs: create, read by ID (`terraform import`), update, and delete.
 
 - **OpenAPI:** each service commits its document at `openapi.yaml` in the service root, kept in sync with the code. .NET and FastAPI also serve it live: .NET at `/openapi/v1.json`, FastAPI at `/openapi.json`.
 

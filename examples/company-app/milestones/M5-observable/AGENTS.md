@@ -32,7 +32,7 @@ The .NET column applies to `employees-service` and `assignments-service`.
 | Concern | .NET services | Web | Why |
 | --- | --- | --- | --- |
 | Routing | Controllers, `[ApiController]`, attribute routes `api/<plural-noun>`; OpenAPI at `/openapi/v1.json`, committed as `openapi.yaml` | One router in `app/router.tsx`; features export routes | Every service serves its full path, so the proxy passes requests through unchanged and a service works the same called directly. |
-| Auth | Optional shared bearer token (`AUTH_TOKEN`) checked by middleware on `/api/*`; health and OpenAPI stay open | The API client attaches the token when configured | Off in Chapter 4 so nothing gets in the way of learning; the seam exists for Chapter 8. |
+| Auth | Optional shared bearer token (`AUTH_TOKEN`) checked by middleware on `/api/*`; health and OpenAPI stay open | The API client attaches the token when configured | Off by default so nothing gets in the way of learning; the seam is there for when the app needs it. |
 | Validation | Data annotations on request DTOs; `[ApiController]` returns 400 Problem Details with camelCase `errors` keys | react-hook-form + zod | The UI can show each server error next to the right field. |
 | Error handling | One `IExceptionHandler`: `NotFoundException` → 404, `ConflictException` → 409, everything else → 500 with no stack trace | One `api()` client throws `ApiError` from Problem Details | Features throw; one place decides the status code, so every error has the same RFC 9457 shape. |
 | Data access | One `DbContext` per service, EF Core migrations committed and applied on startup; services use a thin store interface | `api()` + TanStack Query | Each service owns its database. Nobody reads another service's tables; they call its API. |
