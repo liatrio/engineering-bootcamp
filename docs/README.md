@@ -504,7 +504,7 @@ docs/4-application-development/4.2.3-dependency-injection-and-solid.md:
         - Design Patterns
 docs/4-application-development/4.2.4-data-and-persistence.md:
   category: Software Development
-  estReadingMinutes: 25
+  estReadingMinutes: 28
   exercises:
     - name: Persist assignments with EF Core
       description: >-
