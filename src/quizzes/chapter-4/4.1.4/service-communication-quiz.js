@@ -55,7 +55,7 @@ shuffleAnswers: true
 - [ ] The file proves that the web app and the service agree in production
   > OpenAPI says what a provider offers. Contract tests check what each consumer actually relies on.
 - [ ] ASP.NET Core generates the controllers and services from the file
-  > The team writes the service by hand in 4.2. The sketch guides the code; it doesn't produce it.
+  > The team writes the service by hand. The sketch guides the code; it doesn't produce it.
 - [ ] The proxy reads it to decide which requests to forward to assignments
   > The proxy routes by path prefix in \`nginx.conf\`. It never reads OpenAPI documents.
 `;
