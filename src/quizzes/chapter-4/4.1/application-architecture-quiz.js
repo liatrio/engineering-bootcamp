@@ -37,16 +37,16 @@ shuffleAnswers: true
 - [ ] Services refuse any request that doesn't come through the proxy
   > Every service also answers on its own host port, such as 5102 for projects.
 
-# Your team wants an app that one small team will build and run. Requirements are still changing weekly. Which starting point does Martin Fowler's MonolithFirst advice point to?
+# The same "does this project exist?" check runs in a monolith and in a microservices app. What does only the microservices version have to handle?
 
-- [x] A modular monolith, split later along boundaries that hold
-  > Fowler observes that most successful microservice systems began as a monolith that got too big and was then broken up.
-- [ ] Microservices from day one, so the boundaries are fixed early
-  > Boundaries drawn before the domain is understood are usually wrong, and moving them between services is expensive.
-- [ ] One service per database table, so each can scale alone
-  > Splitting by table produces services that must call each other for almost every request.
-- [ ] A monolith that splits once it reaches a set number of endpoints
-  > The size of the API isn't the signal. Stable boundaries and real scaling or team needs are.
+- [x] The other side being slow, down, or unreachable
+  > In a monolith the check is an in-process function call. Across services it's a network call, and networks fail.
+- [ ] Rejecting a project ID that doesn't exist
+  > Both versions must reject an unknown ID. Only the way the check reaches the project data changes.
+- [ ] Shipping a new release when the check changes
+  > Both need a deploy. The monolith redeploys everything at once, and the microservices app redeploys one service.
+- [ ] Reading the project data from a database
+  > Both read from a database. The difference is whether it's one shared database or the projects service's own.
 
 # A teammate's coding agent generates a new service that works in every local test. What is the most valuable thing you bring to reviewing it?
 
