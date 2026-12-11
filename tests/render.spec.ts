@@ -1,8 +1,8 @@
 import { expect, type Page, type TestInfo, test } from '@playwright/test';
 
 const HOME = '/';
-const SECTION = '/#/1-introduction/1.0-overview.md';
-const QUIZ = '/#/2-version-control/2.2.2-actions.md';
+const SECTION = '/#/1-ways-of-working/1.0-overview.md';
+const QUIZ = '/#/3-version-control/3.2.2-actions.md';
 
 function watchProblems(page: Page, baseURL: string | undefined): string[] {
   const problems: string[] = [];

@@ -236,6 +236,23 @@ try {
   assert.ok(!/stale reference/.test(r.stderr), 'no false stale hits:\n' + r.stderr);
   r = node(REFS, '--old', '3-demo/3.1-x-extended.md');
   assert.ok(/stale reference/.test(r.stderr), 'real stale ref still found');
+
+  // check-refs --numbers: a move changes no number outside links and paths; prose edits are listed
+  fresh();
+  page('docs/3-demo/3.1-a.md', 'A', 'Install Python 3.13, then read [3.2](3-demo/3.2-b.md) and section 3.2.');
+  page('docs/3-demo/3.2-b.md', 'B', quiz('3.2'));
+  write('src/quizzes/chapter-3/3.2/q.js', 'x\n');
+  write('docs/_sidebar.md', '- **Chapter 3**\n  - [3.1 - A](3-demo/3.1-a.md)\n  - [3.2 - B](3-demo/3.2-b.md)\n');
+  commit();
+  r = node(MOVE, '3.2', '3.3', '--insert');
+  assert.strictEqual(r.status, 0, r.stderr);
+  r = node(REFS, '--numbers');
+  assert.strictEqual(r.status, 0, 'move.ts changes numbers only in links and paths:\n' + r.stderr);
+  const prose = 'docs/3-demo/3.1-a.md';
+  write(prose, read(prose).replace('Python 3.13', 'Python 4.13').replace('section 3.2.', 'section 3.3.'));
+  r = node(REFS, '--numbers');
+  assert.strictEqual(r.status, 1, 'numbers changed in prose are listed');
+  assert.ok(/3\.13 became 4\.13/.test(r.stderr) && /3\.2 became 3\.3/.test(r.stderr), r.stderr);
   console.log('all move tests passed');
 } catch (e) {
   console.error(e);
