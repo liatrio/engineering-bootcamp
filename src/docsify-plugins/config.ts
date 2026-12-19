@@ -1,4 +1,3 @@
-import 'docsify-edit-on-github';
 import type { DocsifyConfig } from './types';
 
 // Must be the first import in src/index.ts so registerPlugin() in the other
@@ -22,10 +21,6 @@ const config: DocsifyConfig = {
   alias: {
     '/.*/_sidebar.md': '/_sidebar.md',
   },
-  plugins: [
-    // "/blob/" lets the plugin swap in "/edit/" so the link opens GitHub's editor
-    EditOnGithubPlugin.create('https://github.com/liatrio/engineering-bootcamp/blob/master/docs/'),
-  ],
 };
 
 window.$docsify = config;

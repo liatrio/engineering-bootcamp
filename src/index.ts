@@ -9,5 +9,6 @@ import './docsify-plugins/generate-chart';
 import './docsify-plugins/dark-mode';
 import './docsify-plugins/callouts';
 import './docsify-plugins/keyboard-nav';
+import './docsify-plugins/github-menu';
 import './docsify-plugins/quizdown';
 import './docsify-plugins/start';
