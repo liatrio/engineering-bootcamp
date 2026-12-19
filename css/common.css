@@ -228,3 +228,26 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
   font-weight: var(--strong-font-weight);
   line-height: var(--callout-charm-size);
 }
+
+/* Docsify's theme sets the content column width from this variable. */
+:root {
+  --content-max-width: 100%;
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --font-size: 20px;
+  }
+}
+
+@media (min-width: 3200px) {
+  :root {
+    --font-size: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --content-margin-inline: 28px;
+  }
+}
