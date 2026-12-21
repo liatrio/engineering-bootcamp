@@ -26,13 +26,13 @@ shuffleAnswers: true
 - [ ] The compiler rejects registrations added in parallel branches
   > The compiler has no idea about branches. The problem is merge conflicts in Git.
 
-# Your team finishes 4.2.2. When is the right moment to compare your code with \`milestones/M2-assignments-mvp/\`?
+# Your team finishes the in-memory assignments endpoints. When is the right moment to compare your code with \`milestones/M2-assignments-mvp/\`?
 
 - [x] After your own version works, to spot what you missed
   > The milestone is a reference to check decisions against. Copying it first skips the practice the section exists for.
 - [ ] Before starting, so the team can copy the files it needs
   > Copying first means nobody makes the decisions, so nobody can explain them in a review.
-- [ ] Only when 4.2.6 is done, since M2 shows the finished service
+- [ ] Only once the whole service is built, since M2 shows the finished service
   > Each page names the M2 files it builds, so you can compare page by page instead of all at once.
 - [ ] Never, because the milestone is only used by the CI pipeline
   > CI does check it, but it is also there for teams to compare against and to catch up from.
