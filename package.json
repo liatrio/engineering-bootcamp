@@ -47,7 +47,6 @@
     "docsify": "5.1.0",
     "docsify-cli": "^5.0.0",
     "docsify-copy-code": "3.0.2",
-    "docsify-edit-on-github": "1.0.3",
     "docsify-pagination": "2.10.1",
     "gray-matter": "^4.0.3",
     "node-stdlib-browser": "^1.2.0",

@@ -5,7 +5,11 @@ export interface DocsifyHook {
   doneEach(callback: () => void): void;
 }
 
-export type DocsifyPlugin = (hook: DocsifyHook, vm: unknown) => void;
+export interface DocsifyVm {
+  route: { file?: string };
+}
+
+export type DocsifyPlugin = (hook: DocsifyHook, vm: DocsifyVm) => void;
 
 /** The `window.$docsify` options this site sets. */
 export interface DocsifyConfig {

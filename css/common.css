@@ -251,3 +251,25 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
     --content-margin-inline: 28px;
   }
 }
+
+/* Popover from src/docsify-plugins/github-menu.ts. */
+#github-menu {
+  inset: 50px 20px auto auto;
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 1px solid var(--theme-color);
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+#github-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+#github-menu a:hover,
+#github-menu a:focus-visible {
+  text-decoration: underline;
+}
