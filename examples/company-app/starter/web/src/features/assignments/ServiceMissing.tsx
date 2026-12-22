@@ -3,7 +3,7 @@ export function ServiceMissing() {
     <div className="alert alert-info" role="status">
       <p>
         <strong>
-          The Assignments service isn&apos;t running yet — you&apos;ll build it in Chapter 4.2.
+          The Assignments service isn&apos;t running yet — you&apos;ll build it.
         </strong>
       </p>
       <p>

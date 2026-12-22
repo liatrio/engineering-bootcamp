@@ -18,7 +18,7 @@ test.afterEach(async ({ request }) => {
   employeeId = undefined;
 });
 
-// Added in 4.3.7. Needs assignments-service behind the proxy (built in 4.2).
+// Needs assignments-service running behind the proxy.
 test('assign an employee to a project and see it in the list', async ({ page, request }) => {
   const probe = await request.get('/api/assignments');
   expect(probe.status(), 'assignments-service must be running behind the proxy').toBe(200);

@@ -1,6 +1,6 @@
 # Company App (bootcamp reference code)
 
-The Company app is the application apprentices build on in the bootcamp's [Application Development](https://liatrio.github.io/engineering-bootcamp/#/4-application-development/4.0-overview) chapter.
+The Company app is the application apprentices build on in the Application Development chapter of the [Engineering Bootcamp](https://liatrio.github.io/engineering-bootcamp/).
 
 | Path | What it is |
 | --- | --- |
@@ -13,12 +13,12 @@ The Company app is the application apprentices build on in the bootcamp's [Appli
 
 | Milestone | End of section | Adds |
 | --- | --- | --- |
-| [M1-design](milestones/M1-design/) | 4.1 Application Architecture | The team's `AGENTS.md` and the Assignments design |
-| [M2-assignments-mvp](milestones/M2-assignments-mvp/) | 4.2 Building a Service | A working `assignments-service` |
-| [M3-tested](milestones/M3-tested/) | 4.3.1–4.3.7 | Unit, component, integration, contract, and end-to-end tests |
-| [M4-quality-automation](milestones/M4-quality-automation/) | 4.3.8–4.3.13 | Coverage, linting, CI, pre-commit, and code review setup |
-| [M5-observable](milestones/M5-observable/) | 4.4 Observability | OpenTelemetry in `assignments-service` |
-| [M6-flagged](milestones/M6-flagged/) | 4.5 Feature Flags | OpenFeature and flagd in `assignments-service` |
+| [M1-design](milestones/M1-design/) | Application Architecture | The team's `AGENTS.md` and the Assignments design |
+| [M2-assignments-mvp](milestones/M2-assignments-mvp/) | Building a Service | A working `assignments-service` |
+| [M3-tested](milestones/M3-tested/) | Code Quality, through End-to-End Testing | Unit, component, integration, contract, and end-to-end tests |
+| [M4-quality-automation](milestones/M4-quality-automation/) | Code Quality, through Git Hooks and pre-commit | Coverage, linting, CI, pre-commit, and code review setup |
+| [M5-observable](milestones/M5-observable/) | Observability | OpenTelemetry in `assignments-service` |
+| [M6-flagged](milestones/M6-flagged/) | Feature Flags | OpenFeature and flagd in `assignments-service` |
 
 ### Catching up
 

@@ -33,8 +33,8 @@ public sealed partial class RabbitMqEventPublisher(
         {
             // The database change is already committed, so failing the request
             // now would tell the client "it didn't work" when it did. Instead the
-            // event is lost, loudly. This is the dual-write problem (Chapter
-            // 4.2.6); the transactional outbox pattern is the real fix.
+            // event is lost, loudly. This is the dual-write problem; the
+            // transactional outbox pattern is the real fix.
             Activity.Current?.SetStatus(ActivityStatusCode.Error, ex.Message);
             Log.PublishFailed(logger, ex, type, envelope.EventId);
         }

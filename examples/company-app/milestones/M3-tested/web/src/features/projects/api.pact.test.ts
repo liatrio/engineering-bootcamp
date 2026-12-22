@@ -6,7 +6,7 @@
  * states ("projects exist" resets to the seed rows in SPEC.md).
  *
  * Covered: GET /api/projects, GET /api/projects/{id}, and POST /api/projects (the New
- * project form). Added in 4.3.6: the UI used POST, but no contract protected it.
+ * project form). The starter left POST out, though the UI used it.
  */
 import path from 'node:path';
 import { MatchersV3, PactV3 } from '@pact-foundation/pact';

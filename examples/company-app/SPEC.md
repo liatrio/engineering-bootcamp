@@ -152,7 +152,7 @@ Layout: `app/` with `routers/`, `services/`, `repositories/`, `models.py` (SQLAl
 - An employee or project that doesn't exist in its service returns 400, with `errors.employeeId` or `errors.projectId`.
 - The same employee and project assigned twice returns 409.
 - If Employees or Projects is unavailable, the service returns 503 Problem Details.
-- **Added in M3 by TDD (4.3.2), not in M2:**
+- **Added in M3 by TDD, not in M2:**
   - an employee's total `allocationPercent` across overlapping assignments must be 100 or less (otherwise 409);
   - `endDate`, when set, must come after `startDate` (otherwise 400).
 
@@ -188,7 +188,7 @@ Layout: `app/` with `routers/`, `services/`, `repositories/`, `models.py` (SQLAl
 | `assignment.created` | assignments-service | full assignment |
 
 - Assignments consumes `employee.deleted` (queue `assignments.employee-deleted`) and deletes that employee's assignments.
-- Publishing happens after the database commit. The dual-write gap is taught in 4.2.6; the outbox pattern is named but not built.
+- Publishing happens after the database commit. The chapter teaches the dual-write gap; the outbox pattern is named but not built.
 
 ## Pact provider states
 
@@ -218,19 +218,19 @@ The starters are complete and best-practice, apart from these small, documented 
 
 | Section | Service | Gap |
 | --- | --- | --- |
-| 4.2.2 | projects | `GET /api/projects` has no `?status=` filter |
-| 4.2.3 | employees | `EmployeeService` calls `DateTime.UtcNow` directly instead of an injected `TimeProvider` |
-| 4.3.2 | projects | No status-transition rule, and no test for one. Learners add, test-first: `planned → active → completed` only, never backwards; an invalid move returns 409. |
-| 4.3.3 | employees | Service tests can't control timestamps (follows from 4.2.3); learners use `FakeTimeProvider` |
-| 4.3.4 | employees | Component tests share **one static in-memory fake repository**, so results depend on test order. No test for `DELETE` of an unknown ID. |
-| 4.3.5 | notifications | The integration test (Testcontainers RabbitMQ, build tag `integration`) covers only a valid message. Nothing proves against a real broker that a malformed message is dropped from the queue and the consumer keeps processing other event types. |
-| 4.3.6 | web → projects | The Pact consumer covers `GET /api/projects` and `GET /api/projects/{id}`, but not `POST /api/projects`, which the UI uses |
-| 4.3.7 | web | Playwright covers creating an employee, not creating a project |
-| 4.3.8 | projects | Coverage threshold set to 80%; `services/project_service.py` has an untested error branch |
-| 4.3.9 | projects | ruff runs a minimal rule set; learners enable `B` (bugbear) and fix what it finds (one finding is planted) |
-| 4.4 | projects | No custom business metric (employees has `company.employees.created`; projects has nothing similar) |
-| 4.4.3 | notifications | A malformed message is logged at error level and dropped, but its consumer span isn't marked as an error (no `RecordError`, no error status), so the trace looks healthy |
-| 4.5 | employees | No flag around event publishing. Learners add an ops flag, `employee-events`, as a kill switch. |
+| Controllers, Endpoints, and API Design | projects | `GET /api/projects` has no `?status=` filter |
+| Dependency Injection and SOLID | employees | `EmployeeService` calls `DateTime.UtcNow` directly instead of an injected `TimeProvider` |
+| Unit Testing | projects | No status-transition rule, and no test for one. Learners add, test-first: `planned → active → completed` only, never backwards; an invalid move returns 409. |
+| Test Doubles | employees | Service tests can't control timestamps (follows from the `TimeProvider` gap above); learners use `FakeTimeProvider` |
+| Component Testing | employees | Component tests share **one static in-memory fake repository**, so results depend on test order. No test for `DELETE` of an unknown ID. |
+| Integration Testing | notifications | The integration test (Testcontainers RabbitMQ, build tag `integration`) covers only a valid message. Nothing proves against a real broker that a malformed message is dropped from the queue and the consumer keeps processing other event types. |
+| Contract Testing | web → projects | The Pact consumer covers `GET /api/projects` and `GET /api/projects/{id}`, but not `POST /api/projects`, which the UI uses |
+| End-to-End Testing | web | Playwright covers creating an employee, not creating a project |
+| Code Coverage | projects | Coverage threshold set to 80%; `services/project_service.py` has an untested error branch |
+| Code Styling | projects | ruff runs a minimal rule set; learners enable `B` (bugbear) and fix what it finds (one finding is planted) |
+| Observability | projects | No custom business metric (employees has `company.employees.created`; projects has nothing similar) |
+| Tracing | notifications | A malformed message is logged at error level and dropped, but its consumer span isn't marked as an error (no `RecordError`, no error status), so the trace looks healthy |
+| Feature Flags | employees | No flag around event publishing. Learners add an ops flag, `employee-events`, as a kill switch. |
 
 ## Versions
 

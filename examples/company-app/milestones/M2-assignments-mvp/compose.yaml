@@ -121,7 +121,7 @@ services:
       - ./infra/k6:/scripts:ro
     depends_on: [frontend-proxy]
 
-  # Stretch goal in 4.3.6: docker compose --profile broker up -d pact-broker
+  # Contract testing stretch goal: docker compose --profile broker up -d pact-broker
   pact-broker:
     image: pactfoundation/pact-broker:2.124.0-pactbroker2.112.0
     profiles: [broker]

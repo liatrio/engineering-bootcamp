@@ -6,8 +6,8 @@ namespace EmployeesService.Features.Employees;
 /// <remarks>
 /// Services usually query the DbContext directly, and that is the right
 /// default. This service adds one small seam because the bootcamp's
-/// component tests (Chapter 4.3.4) run the whole HTTP stack against an
-/// in-memory fake instead of PostgreSQL. A fake behind an interface we own is
+/// component tests run the whole HTTP stack against an in-memory fake
+/// instead of PostgreSQL. A fake behind an interface we own is
 /// more honest than EF Core's in-memory provider, which silently ignores
 /// things a real database enforces (like our unique email index).
 ///
