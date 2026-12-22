@@ -34,10 +34,105 @@
 
 /*
  * v5's chevron class marks page links that expand to their headings. subMaxLevel is 0,
- * so no page link expands: only chapter groups keep a chevron, plus the active page's dot.
+ * so no page link expands: chapter groups keep a chevron, plus the active page's dot.
+ * Pages with subpages draw theirs on the fold button from src/docsify-plugins/sidebar-folds.ts.
  */
-body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
+body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link,
+body[class*="sidebar-chevron"] .sidebar-nav li.subgroup > a.page-link {
   background: none;
+}
+
+/* A page with subpages: its link, then the fold button where the link's chevron sat. */
+.sidebar-nav li.subgroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--_sidebar-inset) + 15px);
+}
+
+.sidebar-nav li.subgroup > ul {
+  grid-column: 1 / -1;
+}
+
+/* Grid items keep their children's margins, which block layout collapsed into the item's own. */
+.sidebar-nav li.subgroup > ul > li:last-child {
+  margin-bottom: 0;
+}
+
+body.sidebar-chevron-right .sidebar-nav li.subgroup > a.page-link {
+  padding-right: 0;
+}
+
+/* Overrides the theme's button[type] margin, border and hover outline. */
+.sidebar-nav li.subgroup > .subgroup-toggle {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  border-radius: var(--border-radius);
+  background: var(--sidebar-group-title-bg-expanded);
+  cursor: pointer;
+}
+
+/* Theme-coloured on the path to the current page, like the theme's own chevrons. */
+.sidebar-nav li.subgroup:where(.active, :has(li.active)) > .subgroup-toggle {
+  background: var(--sidebar-pagelink-bg-expanded);
+}
+
+/* The theme hides everything but the link in a folded item; keep the button. */
+.sidebar-nav li.subgroup.collapse > .subgroup-toggle {
+  display: block;
+  background: var(--sidebar-pagelink-bg);
+}
+
+.sidebar-nav li.subgroup.collapse:where(.active, :has(li.active)) > .subgroup-toggle {
+  background: var(--sidebar-pagelink-bg-collapsed);
+}
+
+.sidebar-nav .group-topic {
+  display: block;
+  color: var(--color-mono-6);
+  font-size: 0.9em;
+  font-weight: normal;
+}
+
+.sidebar-nav li.group:not(.collapse) .group-topic {
+  display: none;
+}
+
+.sidebar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5em;
+}
+
+.sidebar-fold-all {
+  display: flex;
+  gap: 0.75em;
+}
+
+/* Specific enough to beat the theme's `button[type] + button[type]` margin. */
+.sidebar-toolbar .sidebar-fold-all > button[type] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--sidebar-link-color);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.sidebar-toolbar .sidebar-fold-all > button[type]:hover {
+  color: var(--sidebar-link-color-active);
+  text-decoration: underline;
+}
+
+.sidebar-nav li.subgroup > .subgroup-toggle:focus-visible,
+.sidebar-toolbar .sidebar-fold-all > button[type]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }
 
 .pagination-item,
@@ -115,9 +210,8 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
 }
 
 #dark_mode {
-  position: absolute;
-  margin-top: 1.25em;
-  right: 25px;
+  display: flex;
+  align-items: center;
 }
 
 #dark_mode .fas {
