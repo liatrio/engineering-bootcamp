@@ -18,7 +18,7 @@ shuffleAnswers: true
 # A test waits 3 seconds for a page to load before it clicks a button. It fails now and then on a busy CI server. What should you change?
 
 - [x] Wait for the page to reach the expected state instead
-  > Fixed sleeps are the most common cause of flaky tests.
+  > Fixed sleeps are a common cause of flaky tests.
 - [ ] Raise the wait to 10 seconds to allow for slow servers
   > That makes every run slower, and still fails when the server is slow enough.
 - [ ] Retry failed tests automatically up to three times

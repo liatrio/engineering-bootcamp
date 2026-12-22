@@ -51,7 +51,7 @@ shuffleAnswers: true
 # A test asserts \`createdAt\` is between two readings of \`DateTime.UtcNow\`. What does switching to \`FakeTimeProvider\` let it do instead?
 
 - [x] Assert the exact timestamp, and advance it
-  > The fake clock starts where you set it and only moves when the test calls \`Advance\`.
+  > The fake clock starts where you set it and stays there until the test moves it, for example with \`Advance\`.
 - [ ] Run faster, because reading the clock is slow
   > Speed isn't the gain. Reading the system clock is cheap; its value just changes.
 - [ ] Skip timestamp checks entirely in unit tests

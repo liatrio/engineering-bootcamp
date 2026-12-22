@@ -39,7 +39,7 @@ repos:
       # .NET: formatting and code style from assignments-service/.editorconfig.
       - id: dotnet-format-assignments
         name: dotnet format (assignments-service)
-        language: system
+        language: unsupported
         entry: dotnet format assignments-service/AssignmentsService.slnx --verify-no-changes
         files: ^assignments-service/.*\.cs$
         pass_filenames: false
@@ -47,14 +47,14 @@ repos:
       # Go: gofmt is the formatting standard; there is nothing to configure.
       - id: gofmt
         name: gofmt (notifications-service)
-        language: system
+        language: unsupported
         entry: bash -c 'out=$(gofmt -l "$@"); [ -z "$out" ] || { echo "$out"; exit 1; }' --
         files: ^notifications-service/.*\.go$
 
       # Web: ESLint and Prettier with the project's own config.
       - id: web-lint
         name: eslint + prettier (web)
-        language: system
+        language: unsupported
         entry: npm --prefix web run lint
         files: ^web/
         pass_filenames: false
