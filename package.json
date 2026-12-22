@@ -42,8 +42,11 @@
   },
   "homepage": "https://github.com/liatrio/engineering-bootcamp#readme",
   "dependencies": {
+    "@comark/html": "^0.10.1",
     "chart.js": "^4.3.0",
     "chartjs-chart-wordcloud": "^4.2.0",
+    "comark": "^0.10.1",
+    "comark-quiz": "^0.18.1",
     "docsify": "5.1.0",
     "docsify-cli": "^5.0.0",
     "docsify-copy-code": "3.0.2",

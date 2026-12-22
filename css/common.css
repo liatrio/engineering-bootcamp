@@ -273,3 +273,26 @@ body[class*="sidebar-chevron"] .sidebar-nav li:not(.active) > a.page-link {
 #github-menu a:focus-visible {
   text-decoration: underline;
 }
+
+/*
+ * comark-quiz blocks (src/docsify-plugins/comark-quiz-runtime.ts). Its styles sit in
+ * the `comark` cascade layer, and Docsify's unlayered form rules (label, button[type],
+ * fieldset, radio and checkbox inputs) beat every layered rule, as does the
+ * [class*="icon"] image rule above, which matches `cqz-icon`. revert-layer drops
+ * those back to the comark layer for the quiz's own elements only.
+ */
+.cqz :is(label, button, input, fieldset, [class*="icon"]) {
+  all: revert-layer;
+}
+
+/* Theme the blocks from the page's colours so dark mode and the site green carry over. */
+.cqz {
+  --comark-background: var(--color-bg);
+  --comark-foreground: var(--color-text);
+  --comark-muted: var(--color-mono-5);
+  --comark-border: var(--color-mono-2);
+  --comark-accent: var(--color-mono-1);
+  --comark-ring: var(--theme-color);
+  --comark-font: inherit;
+  --cqz-primary: var(--theme-color);
+}

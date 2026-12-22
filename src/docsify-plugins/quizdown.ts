@@ -12,21 +12,28 @@ const config = {
 // the import; the URL is built from the page because a native import() resolves
 // relative to dist/main.js.
 //
-// quizdown, katex and highlight.js are large, so they load as a separate chunk
-// the first time a page has a quiz.
+// Each renderer loads as a separate chunk the first time a page needs it.
+//
+// Spike for #1062: a quiz file that exports `quiz` is in comark-quiz syntax and
+// renders with comark; one that exports `rawQuizdown` still renders with quizdown.
+type QuizModule = { quiz: string } | { rawQuizdown: string };
+
+const render = async (module: QuizModule, node: Element) => {
+  if ('quiz' in module) {
+    const { renderQuiz } = await import('./comark-quiz-runtime');
+    await renderQuiz(module.quiz, node);
+    return;
+  }
+  const { default: quizdown } = await import('./quizdown-runtime');
+  quizdown.createApp(module.rawQuizdown, node, config);
+};
+
 const quizzes = (hook: DocsifyHook) => {
   hook.doneEach(() => {
-    const nodes = document.getElementsByClassName('quizdown');
-    if (nodes.length === 0) {
-      return;
-    }
-    const runtime = import('./quizdown-runtime');
-    for (const node of nodes) {
+    for (const node of document.getElementsByClassName('quizdown')) {
       const url = new URL(`src/quizzes/${node.firstElementChild!.id}`, document.baseURI).href;
-      Promise.all([runtime, import(/* webpackIgnore: true */ url)])
-        .then(([{ default: quizdown }, module]: [typeof import('./quizdown-runtime'), { rawQuizdown: string }]) => {
-          quizdown.createApp(module.rawQuizdown, node, config);
-        })
+      import(/* webpackIgnore: true */ url)
+        .then((module: QuizModule) => render(module, node))
         .catch((error) => {
           console.error("Error importing quiz, make sure the file name matches the quizdown inner div's id: ", error);
         });
