@@ -18,7 +18,7 @@ export DATABASE_URL=postgresql://projects_service:projects_service@localhost:543
 uv run python -m app            # http://localhost:8000/docs
 ```
 
-On startup, the service runs the Alembic migrations and inserts the seed rows if the table is empty. In production you would run migrations as a separate step, such as a job or init container, so that replicas never race each other. See `app/db.py`.
+On startup, the service runs the Alembic migrations and inserts the seed rows if the table is empty. In production you would run migrations as a separate step, such as a job or init container, so that replicas never race each other: run `python -m app migrate` once, then start the service with `MIGRATE_ON_STARTUP=false`. See `app/db.py`.
 
 ### In Docker
 
@@ -41,11 +41,13 @@ All configuration comes from environment variables, read by `app/config.py`.
 | `DATABASE_URL` | required | `postgresql://user:pass@host:5432/projects`. The service adds the psycopg 3 driver itself. |
 | `PORT` | `8000` | Listen port |
 | `FLAGD_HOST` / `FLAGD_PORT` | `flagd` / `8013` | flagd gRPC (RPC resolver) |
+| `MIGRATE_ON_STARTUP` | `true` | Run the Alembic migrations on startup. Turn it off where `python -m app migrate` runs them as a separate step. |
 | `SEED_DATA` | `true` | Insert the three seed projects when the table is empty |
 | `ENABLE_PROVIDER_STATES` | `false` | Mount `POST /_pact/provider-states`. **It wipes the table, so never enable it in production.** |
 | `AUTH_TOKEN` | unset | When set, `/api/*` requires `Authorization: Bearer <token>`. Health and `/_pact` are exempt. |
 | `LOG_LEVEL` | `INFO` | Root log level |
 | `OTEL_SERVICE_NAME` | `projects-service` (image) | Read by `opentelemetry-instrument` |
+| `OTEL_RESOURCE_ATTRIBUTES` | `service.version=dev` (image) | The image sets `service.version` from its `VERSION` build argument; keep it if you set this |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | — | For example `http://otel-lgtm:4318` |
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` (image) | |
 

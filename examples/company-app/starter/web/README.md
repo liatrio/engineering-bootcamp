@@ -68,8 +68,9 @@ defaults to `http://localhost:8080`. `npx playwright test --list` works without 
 `src/lib/telemetry.ts` starts browser tracing once, before React renders. The fetch
 instrumentation creates a client span for every `/api/*` call and adds a W3C `traceparent`
 header, so a trace starts in the browser and continues through each service. Spans are
-exported over OTLP/HTTP to `/otlp/v1/traces` on the same origin with `service.name=web`.
-Set `VITE_OTEL_ENABLED=false` at build time to turn it off.
+exported over OTLP/HTTP to `/otlp/v1/traces` on the same origin with `service.name=web`
+and `service.version` from `VITE_APP_VERSION`, which the image sets from its `VERSION` build
+argument (`dev` by default). Set `VITE_OTEL_ENABLED=false` at build time to turn tracing off.
 
 ## Container
 
@@ -97,6 +98,7 @@ src/
 ├── lib/                     foundation every feature uses
 │   ├── api.ts               api(): relative /api paths, Problem Details → ApiError
 │   ├── telemetry.ts         browser tracing
+│   ├── user.ts              this browser's X-User-Id, a random ID kept in localStorage
 │   └── ui/                  labelled form fields, FormError, server-error mapping, status views
 ├── features/                one folder per vertical slice
 │   ├── employees/           api.ts, types.ts, pages, routes.tsx, component test

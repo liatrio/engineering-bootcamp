@@ -21,10 +21,16 @@ COPY --from=build /app/.venv /app/.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app
+# The version this image was built as: docker build --build-arg VERSION=1.4.2.
+# OpenTelemetry adds it to every span, metric, and log as service.version.
+# Setting OTEL_RESOURCE_ATTRIBUTES again at deploy time replaces this list,
+# so keep service.version in it.
+ARG VERSION=dev
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PORT=8000 \
     OTEL_SERVICE_NAME=projects-service \
+    OTEL_RESOURCE_ATTRIBUTES="service.version=${VERSION}" \
     OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
     OTEL_TRACES_EXPORTER=otlp \
     OTEL_METRICS_EXPORTER=otlp \

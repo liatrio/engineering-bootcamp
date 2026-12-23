@@ -50,9 +50,14 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
   | `OTEL_SERVICE_NAME` | Set per service | the service name |
   | `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://otel-lgtm:4318` | — |
   | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` | — |
+  | `MIGRATE_ON_STARTUP` | Apply pending migrations on startup | `true` |
   | `SEED_DATA` | Insert seed rows on startup when the table is empty | `true` |
   | `ENABLE_PROVIDER_STATES` | Expose the Pact provider-state endpoint | `false` |
   | `AUTH_TOKEN` | When set, every `/api/*` request needs `Authorization: Bearer <token>`. Unset means no auth. | unset |
+
+- **Identity:** a request says who is making it in an optional `X-User-Id` header. The web app sends a random ID that it keeps in the browser's local storage, and the k6 load script sends many. Services use it only as a key for flag targeting, never as proof of identity, and work without it. If the app gets real sign-in, the frontend-proxy sets the header from the signed-in user and drops any value the client sent, so no service has to change.
+
+- **Migrations:** a service with a database applies pending migrations on startup while `MIGRATE_ON_STARTUP` is on, so `docker compose up` is one command. The same image also takes a `migrate` argument that applies them and exits without serving requests (`docker compose run --rm employees-service migrate`). A deployment runs that once, as its own step, and starts the instances with `MIGRATE_ON_STARTUP=false`, so replicas never race to migrate.
 
 - **Health:**
   - `GET /healthz`: liveness. 200 `{"status":"ok"}` if the process is up. Checks nothing else.
@@ -83,6 +88,8 @@ The proxy uses a Docker DNS `resolver` with variables in `proxy_pass`, so a miss
 - **OpenAPI:** each service commits its document at `openapi.yaml` in the service root, kept in sync with the code. .NET and FastAPI also serve it live: .NET at `/openapi/v1.json`, FastAPI at `/openapi.json`.
 
 - **Container:** a multi-stage `Dockerfile` that runs as a non-root user, exposes the container port, and has no `HEALTHCHECK`, because compose defines health checks.
+
+- **Version:** every image takes a `VERSION` build argument (`dev` by default; `docker compose build --build-arg VERSION=1.4.2`). Backend images set `OTEL_RESOURCE_ATTRIBUTES=service.version=<VERSION>`, so every span, metric, and log says which build produced it. The web image builds it into the bundle as `VITE_APP_VERSION`. Setting `OTEL_RESOURCE_ATTRIBUTES` at run time replaces the image's list, so keep `service.version` in it.
 
 - **Telemetry:** OTLP over HTTP to `OTEL_EXPORTER_OTLP_ENDPOINT`, with traces, metrics, and logs. Logs are structured and include the trace ID.
   - **.NET:** the OpenTelemetry SDK configured in code:

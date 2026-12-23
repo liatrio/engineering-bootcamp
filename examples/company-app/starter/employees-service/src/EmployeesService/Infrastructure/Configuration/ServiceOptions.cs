@@ -20,6 +20,13 @@ public sealed class ServiceOptions
     [ConfigurationKeyName("RABBITMQ_URL")]
     public string RabbitMqUrl { get; init; } = "";
 
+    /// <summary>
+    /// Apply pending migrations on startup. Turn it off where migrations run as
+    /// their own step, with the <c>migrate</c> command.
+    /// </summary>
+    [ConfigurationKeyName("MIGRATE_ON_STARTUP")]
+    public bool MigrateOnStartup { get; init; } = true;
+
     /// <summary>Insert the seed employees on startup when the table is empty.</summary>
     [ConfigurationKeyName("SEED_DATA")]
     public bool SeedData { get; init; } = true;

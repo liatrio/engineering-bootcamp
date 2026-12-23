@@ -31,6 +31,13 @@ public sealed class ServiceOptions
     public string ProjectsUrl { get; init; } = "";
 
     /// <summary>
+    /// Apply pending migrations on startup. Turn it off where migrations run as
+    /// their own step, with the <c>migrate</c> command.
+    /// </summary>
+    [ConfigurationKeyName("MIGRATE_ON_STARTUP")]
+    public bool MigrateOnStartup { get; init; } = true;
+
+    /// <summary>
     /// When set, every /api/* request needs "Authorization: Bearer {token}",
     /// and this service sends the same token when it calls the others.
     /// </summary>

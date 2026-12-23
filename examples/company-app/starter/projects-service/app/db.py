@@ -31,7 +31,9 @@ def run_migrations(engine: Engine) -> None:
     The service runs this on startup so `docker compose up` just works. In
     production you would run migrations as a separate step (a job or init
     container) before rolling out new pods, so several replicas never race to
-    migrate and a failed migration never takes the running version down.
+    migrate and a failed migration never takes the running version down. That
+    step is `python -m app migrate`, with MIGRATE_ON_STARTUP=false on the
+    service itself.
     """
     config = Config(str(SERVICE_ROOT / "alembic.ini"))
     config.set_main_option("script_location", str(SERVICE_ROOT / "migrations"))

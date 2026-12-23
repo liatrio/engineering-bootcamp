@@ -46,7 +46,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // Data access: one DbContext, scoped per request, connection string from
-// ConnectionStrings__Default. Migrations run before the app takes traffic.
+// ConnectionStrings__Default. Migrations run before the app takes traffic
+// (unless MIGRATE_ON_STARTUP is off; see DatabaseInitializer).
 builder.Services.AddDbContext<EmployeesDbContext>((services, options) =>
     options.UseNpgsql(services.GetRequiredService<IConfiguration>().GetConnectionString("Default")
         ?? throw new InvalidOperationException("ConnectionStrings__Default must be set.")));
@@ -103,6 +104,15 @@ app.MapControllers();
 // abort signal an unhandled exception raises, so it would hang instead of exiting.
 try
 {
+    // `migrate` applies pending migrations and exits without serving requests,
+    // so a deployment can run them once, as their own step, and start the
+    // instances with MIGRATE_ON_STARTUP=false.
+    if (args is ["migrate"])
+    {
+        await DatabaseInitializer.MigrateAsync(app.Services);
+        return 0;
+    }
+
     await app.RunAsync();
     return 0;
 }

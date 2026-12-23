@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     database_url: str
     flagd_host: str = "flagd"
     flagd_port: int = 8013
+    # Off where migrations run as their own step: `python -m app migrate`.
+    migrate_on_startup: bool = True
     seed_data: bool = True
     enable_provider_states: bool = False
     # Unset (or empty) means no authentication on /api/*.

@@ -7,6 +7,11 @@ COPY package.json package-lock.json ./
 # No install scripts are needed to build; skipping them keeps the build hermetic.
 RUN npm ci --ignore-scripts
 COPY . .
+# The version this image was built as: docker build --build-arg VERSION=1.4.2.
+# Vite builds VITE_* variables into the bundle, and telemetry.ts reports this
+# one as service.version.
+ARG VERSION=dev
+ENV VITE_APP_VERSION=${VERSION}
 RUN npm run build
 
 # ---- runtime: static files on unprivileged nginx (runs as uid 101, listens on 8080) ----

@@ -28,7 +28,8 @@ def create_app(settings: Settings | None = None, flags: FeatureFlags | None = No
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if use_flagd:
             flag_module.init_flagd(settings.flagd_host, settings.flagd_port)
-        run_migrations(app.state.engine)
+        if settings.migrate_on_startup:
+            run_migrations(app.state.engine)
         if settings.seed_data:
             with app.state.session_factory() as session:
                 if seed_if_empty(SqlAlchemyProjectRepository(session)):

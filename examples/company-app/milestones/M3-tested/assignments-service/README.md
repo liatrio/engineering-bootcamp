@@ -30,6 +30,7 @@ dotnet run --project src/AssignmentsService      # Properties/launchSettings.jso
 | `RABBITMQ_URL` | RabbitMQ URL | required |
 | `EMPLOYEES_URL` | employees-service base URL | required |
 | `PROJECTS_URL` | projects-service base URL | required |
+| `MIGRATE_ON_STARTUP` | Apply pending migrations on startup. Turn it off where the `migrate` command (`docker compose run --rm assignments-service migrate`) runs them as a separate step. | `true` |
 | `AUTH_TOKEN` | When set, `/api/*` needs `Authorization: Bearer <token>`, and calls to the other services send it | unset |
 
 Compose also sets `SEED_DATA=false` (there is no seed data) and `FLAGD_HOST`, which this version doesn't read.

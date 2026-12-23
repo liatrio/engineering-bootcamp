@@ -7,7 +7,9 @@
  *   that components can render without parsing anything.
  * - A request that never gets a response (service down, network error) becomes an ApiError
  *   with status 0, so callers handle one error type.
+ * - Every request says who is making it, in `X-User-Id` (see user.ts).
  */
+import { userId } from './user';
 
 export interface ProblemDetails {
   type?: string;
@@ -75,6 +77,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
       ...init,
       headers: {
         Accept: 'application/json',
+        'X-User-Id': userId(),
         ...(init.body ? { 'Content-Type': 'application/json' } : {}),
         ...init.headers,
       },

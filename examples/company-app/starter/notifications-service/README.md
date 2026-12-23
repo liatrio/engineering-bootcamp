@@ -35,7 +35,7 @@ This service is a **read model**: a view built from events whose source of truth
 | `OTEL_SERVICE_NAME` | Service name in telemetry | `notifications-service` |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP/HTTP collector, e.g. `http://otel-lgtm:4318`. When unset, nothing is exported, but trace IDs are still generated and logged. | unset |
 
-Other standard `OTEL_*` variables (`OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_RESOURCE_ATTRIBUTES`, `OTEL_METRIC_EXPORT_INTERVAL`, ...) work too, because the SDK reads them directly. Only OTLP over HTTP is supported, matching `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`.
+Other standard `OTEL_*` variables (`OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_RESOURCE_ATTRIBUTES`, `OTEL_METRIC_EXPORT_INTERVAL`, ...) work too, because the SDK reads them directly. The image sets `OTEL_RESOURCE_ATTRIBUTES=service.version=<VERSION>` from its `VERSION` build argument (`dev` by default), so keep `service.version` in it if you set the variable yourself. Only OTLP over HTTP is supported, matching `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`.
 
 ## Run it
 

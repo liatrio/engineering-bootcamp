@@ -30,8 +30,10 @@ dotnet run --project src/AssignmentsService      # Properties/launchSettings.jso
 | `RABBITMQ_URL` | RabbitMQ URL | required |
 | `EMPLOYEES_URL` | employees-service base URL | required |
 | `PROJECTS_URL` | projects-service base URL | required |
+| `MIGRATE_ON_STARTUP` | Apply pending migrations on startup. Turn it off where the `migrate` command (`docker compose run --rm assignments-service migrate`) runs them as a separate step. | `true` |
 | `AUTH_TOKEN` | When set, `/api/*` needs `Authorization: Bearer <token>`, and calls to the other services send it | unset |
 | `OTEL_SERVICE_NAME` | Service name on telemetry | `assignments-service` |
+| `OTEL_RESOURCE_ATTRIBUTES` | Extra resource attributes. The image sets `service.version` from its `VERSION` build argument; keep it if you set this. | `service.version=dev` (image) |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector, for example `http://otel-lgtm:4318`; unset means no export | unset |
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` in compose | SDK default |
 

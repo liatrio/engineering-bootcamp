@@ -1,8 +1,12 @@
 import pytest
+from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+import app.__main__ as entrypoint
 from app.config import Settings
+from app.main import create_app
 from app.schemas import ProjectWrite
+from tests.fakes import FakeFlags
 
 
 @pytest.mark.parametrize(
@@ -31,3 +35,32 @@ def test_project_write_rejects_blank_name_and_unknown_status():
 
     fields = {e["loc"][0] for e in excinfo.value.errors()}
     assert fields == {"name", "status"}
+
+
+UNREACHABLE_DB = "postgresql://unused:unused@localhost:1/unused"
+
+
+def test_migrate_on_startup_defaults_on_and_reads_the_environment(monkeypatch):
+    assert Settings(database_url=UNREACHABLE_DB).migrate_on_startup is True
+
+    monkeypatch.setenv("MIGRATE_ON_STARTUP", "false")
+    assert Settings(database_url=UNREACHABLE_DB).migrate_on_startup is False
+
+
+def test_startup_skips_migrations_when_switched_off():
+    # With migrations and seeding off, startup never touches the database, so an
+    # unreachable one is fine. With either on, this would fail to connect.
+    settings = Settings(database_url=UNREACHABLE_DB, migrate_on_startup=False, seed_data=False)
+
+    with TestClient(create_app(settings, flags=FakeFlags())) as client:
+        assert client.get("/healthz").status_code == 200
+
+
+def test_migrate_command_runs_migrations_and_does_not_serve(monkeypatch):
+    calls = []
+    monkeypatch.setattr(entrypoint, "run_migrations", lambda engine: calls.append(engine))
+    monkeypatch.setattr(entrypoint.uvicorn, "run", lambda *a, **k: pytest.fail("served requests"))
+
+    entrypoint.main(["migrate"])
+
+    assert len(calls) == 1

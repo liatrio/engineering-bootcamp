@@ -83,6 +83,15 @@ app.MapControllers();
 // abort signal an unhandled exception raises, so it would hang instead of exiting.
 try
 {
+    // `migrate` applies pending migrations and exits without serving requests,
+    // so a deployment can run them once, as their own step, and start the
+    // instances with MIGRATE_ON_STARTUP=false.
+    if (args is ["migrate"])
+    {
+        await DatabaseInitializer.MigrateAsync(app.Services);
+        return 0;
+    }
+
     await app.RunAsync();
     return 0;
 }

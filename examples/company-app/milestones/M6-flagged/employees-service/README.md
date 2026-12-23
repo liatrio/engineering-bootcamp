@@ -29,7 +29,7 @@ docker run --rm -p 5101:8080 \
 dotnet run --project src/EmployeesService      # uses Properties/launchSettings.json: port 5101
 ```
 
-On startup the service applies EF Core migrations and, if `SEED_DATA` is on and the table is empty, inserts the three seed employees.
+On startup the service applies EF Core migrations and, if `SEED_DATA` is on and the table is empty, inserts the three seed employees. To run migrations as a separate step instead, as you would in production, run the `migrate` command once (`dotnet EmployeesService.dll migrate` in the image, or `docker compose run --rm employees-service migrate`), then start the service with `MIGRATE_ON_STARTUP=false`.
 
 ## Environment variables
 
@@ -38,11 +38,13 @@ On startup the service applies EF Core migrations and, if `SEED_DATA` is on and 
 | `PORT` | Listen port | `8080` |
 | `ConnectionStrings__Default` | PostgreSQL connection string (Npgsql format) | required |
 | `RABBITMQ_URL` | RabbitMQ URL | required |
+| `MIGRATE_ON_STARTUP` | Apply pending migrations on startup. Turn it off where the `migrate` command runs them. | `true` |
 | `SEED_DATA` | Insert seed rows on startup when the table is empty | `true` |
 | `ENABLE_PROVIDER_STATES` | Expose `POST /_pact/provider-states` for Pact verification | `false` |
 | `AUTH_TOKEN` | When set, `/api/*` needs `Authorization: Bearer <token>` | unset (no auth) |
 | `FLAGD_HOST` / `FLAGD_PORT` | flagd, for feature flags. If it can't be reached, flags use their defaults in code. | `flagd` / `8013` |
 | `OTEL_SERVICE_NAME` | Service name on telemetry | `employees-service` |
+| `OTEL_RESOURCE_ATTRIBUTES` | Extra resource attributes. The image sets `service.version` from its `VERSION` build argument; keep it if you set this. | `service.version=dev` (image) |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector, for example `http://otel-lgtm:4318`. Unset means no export. | unset |
 | `OTEL_EXPORTER_OTLP_PROTOCOL` | `http/protobuf` in compose | SDK default |
 
