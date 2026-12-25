@@ -21,6 +21,7 @@ Pick by intent; `package.json` has the rest.
 - Quiz sources in `src/quizzes/` are plain `.js` served as-is, so a new quiz needs no rebuild. The embed `id` is the path relative to `src/quizzes/`. Quiz images resolve from the site root: `docs/<chapter>/img/<name>.png`.
 - Skills live in `.agents/skills/` only. `.claude/skills` and `.github/skills` are symlinks.
 - `.github/workflows/actions.lock` is machine-generated. Never hand-edit it; run `gh actions-lock` after changing any `uses:`.
+- `examples/company-app/` is the app the Application Development chapter is built on. Read its `SPEC.md` and `MILESTONES.md` before changing it. `starter/` plus each `milestones/Mn/` overlay must form a working repo (the `company-app` workflow tests every pair), so an exercise change in the docs usually needs the matching milestone change.
 
 ## Docsify path rules
 
