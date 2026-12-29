@@ -29,7 +29,7 @@ Before continuing, make sure you have two separate servers, one running Jenkins,
 
 ## Applying the Maven Way
 
-In Chapter 4 we discussed the benefits of convention over configuration. When
+In Chapter 7 we discussed the benefits of convention over configuration. When
 building new jobs it is common to venture away from the Maven Way in
 order to experiment with how it can be built. Once you determine the correct
 process, it is best to codify that process into plugins, allowing you to save
